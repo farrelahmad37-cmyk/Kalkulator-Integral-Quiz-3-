@@ -1,0 +1,1689 @@
+<!DOCTYPE html><html lang="id"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Prototype Interaktif — LOGIK//CORE</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'pitch-black': '#0D0D0D',
+        'charcoal-gray': '#1A1A1A',
+        'deep-navy': '#0B192C',
+        'midnight-ocean': '#1E3E62',
+        'electric-blue': '#2B5B84',
+        'pure-white': '#FFFFFF',
+        'light-gray': '#E0E0E0',
+        'background': '#0D0D0D',
+        'on-background': '#FFFFFF',
+        'surface': '#0D0D0D',
+        'on-surface': '#FFFFFF',
+        'surface-container': '#1A1A1A',
+        'on-surface-container': '#E0E0E0',
+        'surface-container-high': '#22252A',
+        'on-surface-container-high': '#FFFFFF',
+        'primary': '#1E3E62',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#0B192C',
+        'on-primary-container': '#FFFFFF',
+        'primary-hover': '#2B5B84',
+        'on-primary-hover': '#FFFFFF',
+        'outline': '#1E3E62',
+        'outline-strong': '#FFFFFF',
+        'error': '#CF4647',
+        'on-error': '#FFFFFF',
+      },
+      borderRadius: {
+        'none': '0px',
+        'sm': '2px',
+        'DEFAULT': '0px',
+        'md': '0px',
+        'lg': '0px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'display': ['"Exo 2"', 'sans-serif'],
+        'headline': ['"Exo 2"', 'sans-serif'],
+        'title': ['"Exo 2"', 'sans-serif'],
+        'body': ['"Recursive"', 'sans-serif'],
+        'label': ['"Spline Sans Mono"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['56px', { lineHeight: '62px', letterSpacing: '-1px', fontWeight: '800' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'headline-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['18px', { lineHeight: '24px', letterSpacing: '0.25px', fontWeight: '700' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.8px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '1px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Exo+2:ital,wght@0,700;0,800;1,700;1,800&amp;family=Recursive:wght@400;500;600&amp;family=Spline+Sans+Mono:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+  <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <style>
+    .katex-calc-soal .katex {
+      font-size: clamp(1.55rem, 2.6vw, 2.15rem);
+      color: #FFFFFF;
+    }
+    .katex-step-math .katex {
+      font-size: 1.08rem;
+    }
+    .katex-calc-res .katex {
+      font-size: clamp(1.35rem, 2.3vw, 1.9rem);
+      color: #FFFFFF;
+    }
+    .katex-primary .katex {
+      font-size: clamp(1.25rem, 2.3vw, 2rem);
+      color: #FFFFFF;
+    }
+    .katex-secondary .katex {
+      font-size: clamp(1rem, 1.6vw, 1.25rem);
+      color: #E0E0E0;
+    }
+    .katex-question .katex {
+      font-size: clamp(1.15rem, 2vw, 1.55rem);
+      color: #FFFFFF;
+    }
+    .katex-display {
+      margin: 0 !important;
+    }
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    .bg-industrial-grid {
+      background-color: #0D0D0D;
+      background-image:
+        radial-gradient(rgba(30, 62, 98, 0.35) 1px, transparent 1px),
+        linear-gradient(to right, rgba(30, 62, 98, 0.14) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(30, 62, 98, 0.14) 1px, transparent 1px);
+      background-size: 16px 16px, 64px 64px, 64px 64px;
+    }
+    .chamfer-panel {
+      clip-path: polygon(0 0, calc(100% - 18px) 0, 100% 18px, 100% 100%, 18px 100%, 0 calc(100% - 18px));
+    }
+    .chamfer-tag {
+      clip-path: polygon(0 0, calc(100% - 8px) 0, 100% 8px, 100% 100%, 0 100%);
+    }
+    .caution-stripe {
+      background-image: repeating-linear-gradient(-45deg, #0D0D0D, #0D0D0D 12px, #1E3E62 12px, #1E3E62 24px);
+    }
+    .crt-scanlines {
+      background-image: repeating-linear-gradient(to bottom, rgba(13, 13, 13, 0.45) 0px, rgba(13, 13, 13, 0.45) 2px, transparent 2px, transparent 4px);
+    }
+    @keyframes marqueeScroll {
+      0% { transform: translateX(0%); }
+      100% { transform: translateX(-50%); }
+    }
+    .animate-marquee {
+      display: flex;
+      width: max-content;
+      animation: marqueeScroll 28s linear infinite;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .animate-marquee { animation: none; }
+    }
+
+    /* Light Mode (Ghidorah Edition: Warm Champagne Ivory + Bronze Metallic Gold + ALL Text Black) */
+    body.theme-light,
+    body.theme-light .bg-pitch-black,
+    body.theme-light .bg-pitch-black\/90,
+    body.theme-light .bg-pitch-black\/80 {
+      background-color: #FBF7EE !important;
+      color: #0D0D0D !important;
+    }
+    body.theme-light .bg-charcoal-gray {
+      background-color: #F3EBD8 !important;
+      color: #0D0D0D !important;
+    }
+    body.theme-light .bg-deep-navy {
+      background-color: #EFE3C4 !important;
+      color: #0D0D0D !important;
+    }
+    body.theme-light .bg-deep-navy\/60 {
+      background-color: #E6D5AD !important;
+      color: #0D0D0D !important;
+    }
+    body.theme-light .bg-primary {
+      background-color: #C2933E !important;
+      background-image: linear-gradient(135deg, #D9AE4E 0%, #C2933E 52%, #9F7427 100%) !important;
+      color: #0D0D0D !important;
+    }
+    body.theme-light .bg-primary:hover,
+    body.theme-light .hover\:bg-primary:hover,
+    body.theme-light .hover\:bg-primary-hover:hover {
+      background-color: #A67B2E !important;
+      background-image: linear-gradient(135deg, #C2933E 0%, #9F7427 100%) !important;
+      color: #0D0D0D !important;
+    }
+    body.theme-light .bg-industrial-grid {
+      background-color: #F9F4E8 !important;
+      background-image:
+        radial-gradient(rgba(156, 122, 60, 0.28) 1px, transparent 1px),
+        linear-gradient(to right, rgba(194, 147, 62, 0.14) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(194, 147, 62, 0.14) 1px, transparent 1px) !important;
+    }
+    body.theme-light .caution-stripe {
+      background-image: repeating-linear-gradient(-45deg, #F9F4E8, #F9F4E8 12px, #C2933E 12px, #C2933E 24px) !important;
+    }
+    body.theme-light .crt-scanlines {
+      background-image: repeating-linear-gradient(to bottom, rgba(194, 147, 62, 0.14) 0px, rgba(194, 147, 62, 0.14) 2px, transparent 2px, transparent 4px) !important;
+    }
+    body.theme-light .text-pure-white,
+    body.theme-light .text-on-surface,
+    body.theme-light .text-on-primary,
+    body.theme-light .text-light-gray,
+    body.theme-light .text-electric-blue,
+    body.theme-light .material-symbols-outlined,
+    body.theme-light .katex,
+    body.theme-light h1,
+    body.theme-light h2,
+    body.theme-light p,
+    body.theme-light span,
+    body.theme-light li,
+    body.theme-light th,
+    body.theme-light td,
+    body.theme-light strong,
+    body.theme-light label,
+    body.theme-light a,
+    body.theme-light button {
+      color: #0D0D0D !important;
+    }
+    body.theme-light .border-outline {
+      border-color: #9C7A3C !important;
+    }
+    body.theme-light .border-outline-strong {
+      border-color: #6E5220 !important;
+    }
+    body.theme-light select,
+    body.theme-light input {
+      background-color: #FBF7EE !important;
+      color: #0D0D0D !important;
+      border-color: #6E5220 !important;
+    }
+    body.theme-light svg [stroke="#FFFFFF"] {
+      stroke: #0D0D0D !important;
+    }
+    body.theme-light svg [fill="#FFFFFF"] {
+      fill: #0D0D0D !important;
+    }
+    body.theme-light svg [stroke="#1E3E62"] {
+      stroke: #C2933E !important;
+    }
+    body.theme-light svg [stroke="#2B5B84"] {
+      stroke: #6E5220 !important;
+    }
+    body.theme-light .bg-error,
+    body.theme-light .bg-error * {
+      color: #FFFFFF !important;
+    }
+    .hima-logo {
+      mix-blend-mode: normal;
+    }
+    body.theme-light .hima-logo {
+      mix-blend-mode: multiply;
+    }
+  </style>
+</head>
+<body class="bg-pitch-black text-on-surface antialiased">
+  <div class="min-h-[1024px] bg-industrial-grid flex flex-col justify-between" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- FLOATING HEADER (Interactive Prototype Nav) -->
+    <div class="sticky top-0 z-50 pt-gutter-md px-gutter-md md:px-page-margin">
+      <header class="max-w-[1240px] mx-auto bg-pitch-black/90 border-2 border-outline px-gutter-lg py-gutter-md flex flex-wrap items-center justify-between gap-gutter-md">
+        <button type="button" data-nav-target="beranda" class="flex items-center gap-gutter-sm group cursor-pointer focus-visible:outline focus-visible:outline-2 focus-visible:outline-pure-white">
+          <span class="inline-flex items-center justify-center bg-deep-navy border border-outline-strong px-gutter-sm py-gutter-xs">
+            <span class="material-symbols-outlined text-pure-white" aria-hidden="true">deployed_code</span>
+          </span>
+          <span class="font-headline italic font-extrabold text-headline-md text-pure-white uppercase tracking-tight">
+            LOGIK<span class="bg-deep-navy text-pure-white border border-outline px-gutter-xs ml-gutter-xs font-label not-italic text-label-lg">//CORE</span>
+          </span>
+        </button>
+
+        <div class="flex flex-wrap items-center gap-gutter-sm">
+          <nav aria-label="Navigasi Prototype" class="flex flex-wrap items-center gap-gutter-sm">
+            <button type="button" data-nav-target="beranda" class="nav-tab inline-flex items-center justify-center bg-primary text-on-primary border-2 border-outline-strong px-gutter-md py-gutter-sm font-label text-label-lg uppercase tracking-wider cursor-pointer transition-colors duration-state-change ease-state-change">Beranda</button>
+            <button type="button" data-nav-target="rumus" class="nav-tab inline-flex items-center justify-center bg-pitch-black text-light-gray border border-outline px-gutter-md py-gutter-sm font-label text-label-lg uppercase tracking-wider hover:bg-primary hover:border-outline-strong hover:text-pure-white cursor-pointer transition-colors duration-state-change ease-state-change">Rumus</button>
+            <button type="button" data-nav-target="latihan" class="nav-tab inline-flex items-center justify-center bg-pitch-black text-light-gray border border-outline px-gutter-md py-gutter-sm font-label text-label-lg uppercase tracking-wider hover:bg-primary hover:border-outline-strong hover:text-pure-white cursor-pointer transition-colors duration-state-change ease-state-change">Latihan</button>
+            <button type="button" data-nav-target="kalkulator" class="nav-tab inline-flex items-center justify-center bg-pitch-black text-light-gray border border-outline px-gutter-md py-gutter-sm font-label text-label-lg uppercase tracking-wider hover:bg-primary hover:border-outline-strong hover:text-pure-white cursor-pointer transition-colors duration-state-change ease-state-change">Kalkulator</button>
+          </nav>
+
+          <span class="hidden sm:inline-block w-px h-7 bg-outline mx-gutter-xs" aria-hidden="true"></span>
+
+          <button id="btn-theme-toggle" type="button" aria-pressed="false" aria-label="Ubah warna latar hitam atau putih" class="chamfer-tag inline-flex items-center gap-gutter-xs bg-deep-navy text-pure-white border border-outline-strong px-gutter-md py-gutter-sm font-label text-label-sm uppercase tracking-wider hover:bg-primary cursor-pointer transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-pure-white">
+            <span id="theme-icon" class="material-symbols-outlined text-pure-white" aria-hidden="true">contrast</span>
+            <span id="theme-label">GELAP</span>
+          </button>
+        </div>
+      </header>
+    </div>
+
+    <!-- MAIN WORKSPACE -->
+    <main class="flex-1 w-full max-w-[1240px] mx-auto px-gutter-md md:px-page-margin py-gutter-xl">
+
+      <!-- ==================== TAB 1: BERANDA ==================== -->
+      <div id="view-beranda" class="tab-view flex flex-col gap-gutter-xl">
+        <section class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center py-gutter-lg">
+          <div class="lg:col-span-7 flex flex-col items-start gap-gutter-lg">
+            <span role="status" class="chamfer-tag inline-flex items-center gap-gutter-xs bg-deep-navy text-pure-white border border-outline px-gutter-md py-gutter-xs font-label text-label-sm uppercase tracking-wider">
+              <span class="material-symbols-outlined text-electric-blue" aria-hidden="true">radar</span>
+              <span>MATEMATIKA DASAR</span>
+            </span>
+            <h1 class="font-display italic font-extrabold text-display-lg-mobile lg:text-display-lg text-pure-white uppercase tracking-tight text-balance">
+              INTEGRAL DASAR &amp; TEKNIK INTEGRASI
+            </h1>
+            <div class="flex flex-wrap items-center gap-gutter-md pt-gutter-sm">
+              <button type="button" data-nav-target="rumus" class="inline-flex items-center justify-center gap-gutter-sm bg-primary text-on-primary border-2 border-outline-strong px-gutter-xl py-gutter-md font-label text-label-lg uppercase tracking-wider hover:bg-primary-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-pure-white transition-colors duration-state-change cursor-pointer">
+                <span>Mulai Belajar</span>
+                <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span>
+              </button>
+              <button type="button" data-nav-target="kalkulator" class="inline-flex items-center justify-center gap-gutter-xs border border-outline bg-charcoal-gray text-pure-white px-gutter-md py-gutter-md font-label text-label-sm uppercase hover:bg-primary hover:border-outline-strong focus-visible:outline focus-visible:outline-2 focus-visible:outline-pure-white transition-colors duration-state-change cursor-pointer">
+                <span class="material-symbols-outlined text-electric-blue" aria-hidden="true">calculate</span>
+                <span>Buka Kalkulator</span>
+              </button>
+              <button type="button" data-nav-target="latihan" class="inline-flex items-center justify-center gap-gutter-xs border border-outline bg-charcoal-gray text-pure-white px-gutter-md py-gutter-md font-label text-label-sm uppercase hover:bg-primary hover:border-outline-strong focus-visible:outline focus-visible:outline-2 focus-visible:outline-pure-white transition-colors duration-state-change cursor-pointer">
+                <span class="material-symbols-outlined text-electric-blue" aria-hidden="true">quiz</span>
+                <span>Latihan Soal</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="lg:col-span-5 flex items-center justify-center">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrCghs8rHVcSg4NX0s_JtgOn9DMU6pakkMgzKVD3iM4L_V3m7Zxy4L82nyeGDu60XWNe4COQ5D_VfqGbacupvFboaRYkgz_4IpIrPXikkxjyMWC_HuENuV6qBXBUGa2AJcOI_nz8J5a6QRFKTr0M_3iH-iDgWg0uwkfSZyMwxrk2Sis6YDeQAC1-ucTHeq0wgAGWz86wCykriFMx2jq3my0kr7r_gz0-eU6ensEyQT60JEaP9lLndfIjOwl1" alt="Logo HIMA RPL" class="hima-logo w-full max-w-[440px] h-auto object-contain">
+          </div>
+        </section>
+
+        <div class="h-4 w-full caution-stripe border-y border-outline" aria-hidden="true"></div>
+
+        <section aria-label="Pengantar Konsep" class="grid grid-cols-1 lg:grid-cols-2 gap-gutter-xl items-stretch">
+          <article class="chamfer-panel h-full bg-charcoal-gray border-2 border-outline p-gutter-xl flex flex-col justify-between gap-gutter-lg">
+            <div class="flex flex-col gap-gutter-md">
+              <div class="flex items-center justify-between gap-gutter-sm">
+                <span class="chamfer-tag inline-block bg-deep-navy text-pure-white border border-outline px-gutter-md py-gutter-xs font-label text-label-sm uppercase tracking-wider">01 // ORIGIN</span>
+                <span class="material-symbols-outlined text-pure-white" aria-hidden="true">history_edu</span>
+              </div>
+              <h2 class="font-headline italic text-headline-md text-pure-white uppercase tracking-tight">Definisi Menurut Pencipta</h2>
+              <div class="border-t border-outline pt-gutter-md flex flex-col gap-gutter-md">
+                <p class="font-body text-body-md text-light-gray text-pretty">Kalkulus integral dirumuskan secara independen oleh <strong class="text-pure-white">Isaac Newton</strong> dan <strong class="text-pure-white">Gottfried Wilhelm Leibniz</strong> pada akhir abad ke-17 melalui Teorema Dasar Kalkulus.</p>
+                <p class="font-body text-body-md text-light-gray text-pretty">Gagasan intinya menghubungkan laju perubahan (turunan) dengan akumulasi luas di bawah kurva melalui antiturunan dan batas evaluasi integral tentu.</p>
+              </div>
+            </div>
+            <footer class="border-t border-outline pt-gutter-md flex flex-wrap items-center justify-between gap-gutter-sm">
+              <span class="font-label text-label-sm text-light-gray uppercase">TOKOH: NEWTON &amp; LEIBNIZ</span>
+              <span class="font-label text-label-sm text-pure-white bg-deep-navy border border-outline px-gutter-sm py-gutter-xs uppercase tabular-nums">1665 — 1684</span>
+            </footer>
+          </article>
+
+          <article class="chamfer-panel h-full bg-charcoal-gray border-2 border-outline p-gutter-xl flex flex-col justify-between gap-gutter-lg">
+            <div class="flex flex-col gap-gutter-md">
+              <div class="flex items-center justify-between gap-gutter-sm">
+                <span class="chamfer-tag inline-block bg-deep-navy text-pure-white border border-outline px-gutter-md py-gutter-xs font-label text-label-sm uppercase tracking-wider">02 // GENERAL</span>
+                <span class="material-symbols-outlined text-pure-white" aria-hidden="true">hub</span>
+              </div>
+              <h2 class="font-headline italic text-headline-md text-pure-white uppercase tracking-tight">Menurut Pengetahuan Umum</h2>
+              <div class="border-t border-outline pt-gutter-md flex flex-col gap-gutter-md">
+                <p class="font-body text-body-md text-light-gray text-pretty">Dalam sains dan rekayasa modern, integral digunakan untuk menghitung <strong class="text-pure-white">luas daerah, volume benda putar</strong>, jarak tempuh dari grafik kecepatan, hingga energi total sistem.</p>
+                <p class="font-body text-body-md text-light-gray text-pretty">Penguasaan teknik dasar seperti kaidah pangkat, substitusi, dan integral parsial menjadi fondasi utama analisis matematis di fisika, teknik, dan komputasi.</p>
+              </div>
+            </div>
+            <footer class="border-t border-outline pt-gutter-md flex flex-wrap items-center justify-between gap-gutter-sm">
+              <span class="font-label text-label-sm text-light-gray uppercase">APLIKASI: SAINS &amp; TEKNIK</span>
+            </footer>
+          </article>
+        </section>
+      </div>
+
+      <!-- ==================== TAB 2: RUMUS ==================== -->
+      <div id="view-rumus" class="tab-view hidden flex flex-col items-center gap-gutter-xl">
+        <section class="w-full max-w-4xl flex flex-col items-center text-center gap-gutter-md pt-gutter-sm">
+          <span role="status" class="chamfer-tag inline-flex items-center gap-gutter-xs bg-deep-navy text-pure-white border border-outline px-gutter-md py-gutter-xs font-label text-label-sm uppercase tracking-wider">
+            <span class="material-symbols-outlined text-pure-white" aria-hidden="true">function</span>
+            <span>MODUL.01 // INTEGRAL DASAR &amp; TEKNIK INTEGRASI</span>
+          </span>
+          <h2 class="font-display italic font-extrabold text-display-lg-mobile lg:text-display-lg text-pure-white uppercase tracking-tight text-balance">DAFTAR RUMUS UTAMA</h2>
+          <p class="font-body text-body-lg text-light-gray max-w-prose text-pretty">Referensi rumus kalkulus dari modul <strong class="text-pure-white">Integral Dasar</strong> dan <strong class="text-pure-white">Teknik Integrasi</strong> beserta keterangan variabel dan batasan kasusnya.</p>
+        </section>
+
+        <section aria-label="Terminal Rumus Utama" class="w-full max-w-4xl flex flex-col gap-gutter-lg">
+          <div class="chamfer-panel bg-charcoal-gray border-2 border-outline p-gutter-lg flex flex-col gap-gutter-lg">
+            <div class="flex flex-wrap items-center justify-between gap-gutter-md border-b-2 border-outline pb-gutter-md">
+              <div class="flex items-center gap-gutter-sm">
+                <span class="w-2.5 h-2.5 bg-primary border border-outline-strong inline-block"></span>
+                <span class="font-label text-label-sm text-pure-white uppercase tracking-wider">FORMULA-UNIT // 0X02</span>
+              </div>
+              <div role="tablist" aria-label="Pilihan Rumus Integral" class="flex flex-wrap items-center gap-gutter-xs">
+                <button type="button" role="tab" aria-selected="true" data-formula-key="dasar" class="formula-tab bg-primary text-pure-white border border-outline-strong px-gutter-sm py-gutter-xs font-label text-label-sm uppercase tracking-wider cursor-pointer">01. INTEGRAL DASAR</button>
+                <button type="button" role="tab" aria-selected="false" data-formula-key="substitusi1" class="formula-tab bg-pitch-black text-light-gray border border-outline px-gutter-sm py-gutter-xs font-label text-label-sm uppercase tracking-wider hover:bg-primary hover:text-pure-white cursor-pointer">02. SUBSTITUSI 1</button>
+                <button type="button" role="tab" aria-selected="false" data-formula-key="substitusi2" class="formula-tab bg-pitch-black text-light-gray border border-outline px-gutter-sm py-gutter-xs font-label text-label-sm uppercase tracking-wider hover:bg-primary hover:text-pure-white cursor-pointer">03. SUBSTITUSI 2</button>
+                <button type="button" role="tab" aria-selected="false" data-formula-key="parsial" class="formula-tab bg-pitch-black text-light-gray border border-outline px-gutter-sm py-gutter-xs font-label text-label-sm uppercase tracking-wider hover:bg-primary hover:text-pure-white cursor-pointer">04. PARSIAL</button>
+              </div>
+            </div>
+
+            <div class="relative bg-deep-navy border-2 border-outline overflow-hidden p-gutter-xl flex flex-col items-center justify-center text-center gap-gutter-md min-h-[240px]">
+              <div class="crt-scanlines absolute inset-0 pointer-events-none"></div>
+              <span id="formula-category" class="relative z-10 inline-block bg-pitch-black text-light-gray border border-outline px-gutter-sm py-gutter-xs font-label text-label-sm uppercase tracking-widest">KASUS E // INTEGRAL DASAR</span>
+              <div class="relative z-10 w-full flex flex-col items-center gap-gutter-md py-gutter-sm">
+                <div id="formula-primary" class="katex-primary w-full flex justify-center"></div>
+                <div id="formula-secondary" class="katex-secondary w-full flex justify-center"></div>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-gutter-lg border-t border-outline pt-gutter-lg">
+              <div class="md:col-span-7 flex flex-col gap-gutter-sm">
+                <span class="font-label text-label-sm text-pure-white uppercase tracking-wider">FUNGSI &amp; KEGUNAAN</span>
+                <p id="formula-desc" class="font-body text-body-md text-light-gray text-pretty"></p>
+              </div>
+              <div class="md:col-span-5 bg-pitch-black border border-outline p-gutter-md flex flex-col gap-gutter-sm">
+                <span class="font-label text-label-sm text-pure-white uppercase tracking-wider border-b border-outline pb-gutter-xs">KETERANGAN VARIABEL</span>
+                <ul id="formula-vars" class="flex flex-col gap-gutter-xs font-label text-label-sm text-light-gray"></ul>
+              </div>
+            </div>
+
+            <div class="h-3 caution-stripe border-y border-outline" aria-hidden="true"></div>
+
+            <aside aria-label="Peringatan Batasan Kasus" class="relative bg-pitch-black border-2 border-dashed border-outline flex items-stretch overflow-hidden">
+              <div class="w-3 caution-stripe border-r border-outline shrink-0" aria-hidden="true"></div>
+              <div class="p-gutter-lg flex flex-col gap-gutter-sm flex-1">
+                <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+                  <span class="chamfer-tag inline-flex items-center gap-gutter-xs bg-deep-navy text-pure-white border border-outline px-gutter-sm py-gutter-xs font-label text-label-sm uppercase tracking-wider">
+                    <span class="material-symbols-outlined text-pure-white" aria-hidden="true">warning</span>
+                    <span>FOOTNOTE // BATASAN &amp; PENGECUALIAN KASUS</span>
+                  </span>
+                  <span class="font-label text-label-sm text-light-gray uppercase">EDGE-CASE ALERT</span>
+                </div>
+                <p id="formula-edgecase" class="font-body text-body-md text-light-gray text-pretty">
+              Rumus ini <strong class="text-pure-white">tidak berlaku jika pangkat n = -1</strong> karena penyebutnya menjadi nol (n + 1 = 0). Jika batas atas lebih kecil dari batas bawah, hasil integral tentu akan bernilai negatif. Konstanta + C hanya dipakai pada integral tak tentu.
+            </p>
+              </div>
+            </aside>
+          </div>
+        </section>
+      </div>
+
+      <!-- ==================== TAB 3: LATIHAN ==================== -->
+      <div id="view-latihan" class="tab-view hidden flex flex-col items-center gap-gutter-xl">
+        <section class="w-full max-w-4xl flex flex-col items-center text-center gap-gutter-md pt-gutter-sm">
+          <span role="status" class="chamfer-tag inline-flex items-center gap-gutter-xs bg-deep-navy text-pure-white border border-outline px-gutter-md py-gutter-xs font-label text-label-sm uppercase tracking-wider">
+            <span class="material-symbols-outlined text-pure-white" aria-hidden="true">quiz</span>
+            <span>MODUL.03 // LATIHAN &amp; REKAP PENJELASAN</span>
+          </span>
+          <h2 class="font-display italic font-extrabold text-display-lg-mobile lg:text-display-lg text-pure-white uppercase tracking-tight text-balance">SIMULASI LATIHAN INTEGRAL</h2>
+          <p class="font-body text-body-lg text-light-gray max-w-prose text-pretty">Kerjakan <strong class="text-pure-white">5 nomor soal acak</strong> per sesi. Setelah selesai, periksa status <strong class="text-pure-white">Benar / Salah</strong> beserta penjelasan tiap nomor, lalu acak soal baru untuk sesi berikutnya.</p>
+        </section>
+
+        <section aria-label="Terminal Latihan Soal" class="w-full max-w-4xl flex flex-col gap-gutter-lg">
+          <div class="chamfer-panel bg-charcoal-gray border-2 border-outline p-gutter-lg flex flex-col gap-gutter-lg">
+            <div class="flex flex-wrap items-center justify-between gap-gutter-md border-b-2 border-outline pb-gutter-md">
+              <div class="flex items-center gap-gutter-sm">
+                <span class="w-2.5 h-2.5 bg-primary border border-outline-strong inline-block"></span>
+                <span id="session-badge" class="font-label text-label-sm text-pure-white uppercase tracking-wider">DRILL-UNIT // SESI #01</span>
+              </div>
+              <div class="flex flex-wrap items-center gap-gutter-sm">
+                <div role="tablist" aria-label="Nomor Soal" class="flex flex-wrap items-center gap-gutter-xs">
+                  <button type="button" data-q-idx="0" class="q-tab bg-primary text-pure-white border border-outline-strong px-gutter-sm py-gutter-xs font-label text-label-sm uppercase cursor-pointer">01</button>
+                  <button type="button" data-q-idx="1" class="q-tab bg-pitch-black text-light-gray border border-outline px-gutter-sm py-gutter-xs font-label text-label-sm uppercase hover:bg-primary hover:text-pure-white cursor-pointer">02</button>
+                  <button type="button" data-q-idx="2" class="q-tab bg-pitch-black text-light-gray border border-outline px-gutter-sm py-gutter-xs font-label text-label-sm uppercase hover:bg-primary hover:text-pure-white cursor-pointer">03</button>
+                  <button type="button" data-q-idx="3" class="q-tab bg-pitch-black text-light-gray border border-outline px-gutter-sm py-gutter-xs font-label text-label-sm uppercase hover:bg-primary hover:text-pure-white cursor-pointer">04</button>
+                  <button type="button" data-q-idx="4" class="q-tab bg-pitch-black text-light-gray border border-outline px-gutter-sm py-gutter-xs font-label text-label-sm uppercase hover:bg-primary hover:text-pure-white cursor-pointer">05</button>
+                </div>
+                <span id="drill-score" class="bg-deep-navy text-pure-white border border-outline px-gutter-sm py-gutter-xs font-label text-label-sm uppercase tabular-nums">TERJAWAB: 0 / 5</span>
+              </div>
+            </div>
+
+            <div class="relative bg-deep-navy border-2 border-outline overflow-hidden p-gutter-lg flex flex-col gap-gutter-sm">
+              <div class="crt-scanlines absolute inset-0 pointer-events-none"></div>
+              <div class="relative z-10 flex flex-wrap items-center justify-between gap-gutter-sm">
+                <span id="q-topic" class="font-label text-label-sm text-light-gray uppercase">NOMOR 01 // INTEGRAL DASAR</span>
+                <span id="q-progress" class="font-label text-label-sm text-pure-white uppercase tabular-nums">SOAL 1 DARI 5</span>
+              </div>
+              <p id="q-prompt" class="relative z-10 font-display font-extrabold text-headline-lg-mobile md:text-headline-lg text-pure-white tabular-nums"></p>
+              <div id="q-math" class="relative z-10 katex-question w-full flex justify-start py-gutter-xs"></div>
+            </div>
+
+            <div id="q-options" class="grid grid-cols-1 md:grid-cols-2 gap-gutter-md">
+              <button type="button" data-opt-idx="0" class="opt-btn bg-pitch-black text-pure-white border-2 border-outline p-gutter-md text-left font-label text-label-lg cursor-pointer"></button>
+              <button type="button" data-opt-idx="1" class="opt-btn bg-pitch-black text-pure-white border-2 border-outline p-gutter-md text-left font-label text-label-lg cursor-pointer"></button>
+              <button type="button" data-opt-idx="2" class="opt-btn bg-pitch-black text-pure-white border-2 border-outline p-gutter-md text-left font-label text-label-lg cursor-pointer"></button>
+              <button type="button" data-opt-idx="3" class="opt-btn bg-pitch-black text-pure-white border-2 border-outline p-gutter-md text-left font-label text-label-lg cursor-pointer"></button>
+            </div>
+
+            <div id="q-feedback" class="hidden bg-pitch-black border-2 border-outline p-gutter-md flex flex-col gap-gutter-xs" aria-live="polite">
+              <span id="q-feedback-title" class="font-label text-label-sm text-pure-white uppercase">STATUS</span>
+              <p id="q-feedback-text" class="font-body text-body-md text-light-gray text-pretty"></p>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-between gap-gutter-md border-t border-outline pt-gutter-md">
+              <button id="btn-reset" type="button" class="inline-flex items-center gap-gutter-xs bg-pitch-black text-light-gray border border-outline px-gutter-md py-gutter-sm font-label text-label-sm uppercase hover:bg-primary hover:text-pure-white transition-colors duration-state-change cursor-pointer">
+                <span class="material-symbols-outlined" aria-hidden="true">shuffle</span>
+                <span>Acak Soal Baru</span>
+              </button>
+              <div class="flex flex-wrap items-center gap-gutter-sm">
+                <button id="btn-next" type="button" class="inline-flex items-center gap-gutter-xs bg-pitch-black text-pure-white border border-outline px-gutter-md py-gutter-sm font-label text-label-lg uppercase hover:bg-primary hover:border-outline-strong transition-colors duration-state-change cursor-pointer">
+                  <span>Nomor Berikutnya</span>
+                  <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span>
+                </button>
+                <button id="btn-finish" type="button" class="inline-flex items-center gap-gutter-xs bg-primary text-on-primary border-2 border-outline-strong px-gutter-lg py-gutter-sm font-label text-label-lg uppercase hover:bg-primary-hover transition-colors duration-state-change cursor-pointer">
+                  <span class="material-symbols-outlined" aria-hidden="true">checklist</span>
+                  <span>Selesai &amp; Pembahasan</span>
+                </button>
+              </div>
+            </div>
+
+            <div id="summary-divider" class="hidden h-3 caution-stripe border-y border-outline" aria-hidden="true"></div>
+
+            <section id="summary-panel" aria-label="Rekap Hasil dan Penjelasan Tiap Nomor" class="hidden flex flex-col gap-gutter-md">
+              <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+                <span class="chamfer-tag inline-flex items-center gap-gutter-xs bg-deep-navy text-pure-white border border-outline px-gutter-md py-gutter-xs font-label text-label-sm uppercase tracking-wider">
+                  <span class="material-symbols-outlined text-pure-white" aria-hidden="true">assignment_turned_in</span>
+                  <span>REKAP AKHIR // HASIL &amp; PENJELASAN TIAP NOMOR</span>
+                </span>
+                <div class="flex flex-wrap items-center gap-gutter-sm">
+                  <span id="summary-total" class="font-label text-label-sm text-light-gray uppercase tabular-nums">TERJAWAB: 0 / 5</span>
+                  <button id="btn-randomize-after" type="button" class="inline-flex items-center gap-gutter-xs bg-deep-navy text-pure-white border border-outline-strong px-gutter-sm py-gutter-xs font-label text-label-sm uppercase hover:bg-primary transition-colors duration-state-change cursor-pointer">
+                    <span class="material-symbols-outlined" aria-hidden="true">shuffle</span>
+                    <span>Randomize Sesi Baru</span>
+                  </button>
+                </div>
+              </div>
+              <div id="summary-list" class="grid grid-cols-1 gap-gutter-md"></div>
+            </section>
+          </div>
+        </section>
+      </div>
+
+      <!-- ==================== TAB 4: KALKULATOR ==================== -->
+      <div id="view-kalkulator" class="tab-view hidden flex flex-col gap-gutter-xl">
+        <section class="flex flex-col items-start gap-gutter-md">
+          <h2 class="font-display italic font-extrabold text-display-lg-mobile lg:text-display-lg text-pure-white uppercase tracking-tight text-balance">KALKULATOR</h2>
+        </section>
+
+        <section aria-label="Area Kerja Kalkulator Integral" class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+          <div class="lg:col-span-5 chamfer-panel bg-charcoal-gray border-2 border-outline p-gutter-lg flex flex-col gap-gutter-lg">
+            <div class="flex items-center justify-between border-b-2 border-outline pb-gutter-md">
+              <span class="font-label text-label-sm text-pure-white uppercase tracking-wider">INPUT-UNIT // PARAMETER SOAL</span>
+              <span class="material-symbols-outlined text-pure-white" aria-hidden="true">tune</span>
+            </div>
+
+            <div class="flex flex-col gap-gutter-sm">
+              <label for="calc-type" class="font-label text-label-sm text-pure-white uppercase tracking-wider">1. PILIH JENIS INTEGRAL</label>
+              <select id="calc-type" class="w-full bg-pitch-black text-pure-white border-2 border-outline px-gutter-md py-gutter-md font-label text-body-lg focus:border-outline-strong focus:outline-none focus-visible:ring-2 focus-visible:ring-pure-white">
+                <option value="dasar">01. Integral Dasar</option>
+                <option value="substitusi1">02. Substitusi 1: ∫ (ax + b)ⁿ dx</option>
+                <option value="substitusi2">03. Substitusi 2: ∫ x(ax² + b)ⁿ dx</option>
+                <option value="parsial">04. Parsial: ∫ x(ax + b)ⁿ dx</option>
+              </select>
+            </div>
+            <div id="wrap-terms" class="flex flex-col gap-gutter-sm">
+              <div class="flex items-center justify-between gap-gutter-sm">
+                <span class="font-label text-label-sm text-pure-white uppercase tracking-wider">2. SUSUN SUKU INTEGRAL (a · xⁿ)</span>
+                <span class="font-label text-label-sm text-light-gray uppercase">Pangkat 0 = Konstanta</span>
+              </div>
+              <div id="terms-list" class="flex flex-col gap-gutter-sm"></div>
+              <div class="grid grid-cols-2 gap-gutter-sm pt-gutter-xs">
+                <button id="btn-add-term" type="button" class="inline-flex items-center justify-center gap-gutter-xs bg-deep-navy text-pure-white border border-outline-strong px-gutter-sm py-gutter-sm font-label text-label-sm uppercase tracking-wider hover:bg-primary transition-colors duration-state-change cursor-pointer">
+                  <span class="material-symbols-outlined" aria-hidden="true">add</span>
+                  <span>Tambah Suku xⁿ</span>
+                </button>
+                <button id="btn-add-const" type="button" class="inline-flex items-center justify-center gap-gutter-xs bg-pitch-black text-pure-white border border-outline px-gutter-sm py-gutter-sm font-label text-label-sm uppercase tracking-wider hover:bg-primary hover:border-outline-strong transition-colors duration-state-change cursor-pointer">
+                  <span class="material-symbols-outlined" aria-hidden="true">add</span>
+                  <span>Tambah Konstanta</span>
+                </button>
+              </div>
+            </div>
+
+            <div id="wrap-params" class="hidden grid grid-cols-3 gap-gutter-md">
+              <div id="wrap-a" class="flex flex-col gap-gutter-xs">
+                <label id="lbl-a" for="inp-a" class="font-label text-label-sm text-light-gray uppercase">a (koef)</label>
+                <input id="inp-a" type="number" step="any" value="2" class="w-full bg-pitch-black text-pure-white border-2 border-outline px-gutter-md py-gutter-md min-h-14 font-label text-headline-md font-bold tabular-nums focus:border-outline-strong focus:outline-none focus-visible:ring-2 focus-visible:ring-pure-white">
+              </div>
+              <div id="wrap-b" class="flex flex-col gap-gutter-xs">
+                <label id="lbl-b" for="inp-b" class="font-label text-label-sm text-light-gray uppercase">b (konst)</label>
+                <input id="inp-b" type="number" step="any" value="1" class="w-full bg-pitch-black text-pure-white border-2 border-outline px-gutter-md py-gutter-md min-h-14 font-label text-headline-md font-bold tabular-nums focus:border-outline-strong focus:outline-none focus-visible:ring-2 focus-visible:ring-pure-white">
+              </div>
+              <div id="wrap-third" class="flex flex-col gap-gutter-xs">
+                <label id="lbl-third" for="inp-third" class="font-label text-label-sm text-light-gray uppercase">n (pangkat)</label>
+                <input id="inp-third" type="number" step="any" value="3" class="w-full bg-pitch-black text-pure-white border-2 border-outline px-gutter-md py-gutter-md min-h-14 font-label text-headline-md font-bold tabular-nums focus:border-outline-strong focus:outline-none focus-visible:ring-2 focus-visible:ring-pure-white">
+              </div>
+            </div>
+
+            <div class="flex flex-col gap-gutter-sm border-t border-outline pt-gutter-md">
+              <span class="font-label text-label-sm text-pure-white uppercase tracking-wider">BATAS INTEGRAL TENTU (OPSIONAL)</span>
+              <div class="grid grid-cols-2 gap-gutter-md">
+                <div class="flex flex-col gap-gutter-xs">
+                  <label for="inp-low" class="font-label text-label-sm text-light-gray uppercase">Batas Bawah (a)</label>
+                  <input id="inp-low" type="number" step="any" value="0" placeholder="Kosong = Tak Tentu" class="w-full bg-pitch-black text-pure-white border-2 border-outline px-gutter-md py-gutter-md min-h-[52px] font-label text-body-lg font-bold tabular-nums focus:border-outline-strong focus:outline-none focus-visible:ring-2 focus-visible:ring-pure-white">
+                </div>
+                <div class="flex flex-col gap-gutter-xs">
+                  <label for="inp-high" class="font-label text-label-sm text-light-gray uppercase">Batas Atas (b)</label>
+                  <input id="inp-high" type="number" step="any" value="2" placeholder="Kosong = Tak Tentu" class="w-full bg-pitch-black text-pure-white border-2 border-outline px-gutter-md py-gutter-md min-h-[52px] font-label text-body-lg font-bold tabular-nums focus:border-outline-strong focus:outline-none focus-visible:ring-2 focus-visible:ring-pure-white">
+                </div>
+              </div>
+            </div>
+
+            <button id="btn-solve" type="button" class="w-full inline-flex items-center justify-center gap-gutter-sm bg-primary text-on-primary border-2 border-outline-strong px-gutter-lg py-gutter-md font-label text-label-lg uppercase tracking-wider hover:bg-primary-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-pure-white transition-colors duration-state-change cursor-pointer">
+              <span class="material-symbols-outlined" aria-hidden="true">play_arrow</span>
+              <span>Hitung</span>
+            </button>
+          </div>
+
+          <div class="lg:col-span-7 flex flex-col gap-gutter-lg">
+            <div class="chamfer-panel bg-charcoal-gray border-2 border-outline p-gutter-lg flex flex-col gap-gutter-lg">
+              <div class="flex items-center justify-between border-b-2 border-outline pb-gutter-md">
+                <span class="font-label text-label-sm text-pure-white uppercase tracking-wider">SOLVER-UNIT // HASIL &amp; LANGKAH</span>
+                <span id="res-mode-badge" class="bg-deep-navy text-pure-white border border-outline px-gutter-sm py-gutter-xs font-label text-label-sm uppercase">INTEGRAL TENTU</span>
+              </div>
+
+              <div id="calc-error" class="hidden bg-error text-on-error border-2 border-outline-strong p-gutter-md flex items-start gap-gutter-sm" role="alert">
+                <span class="material-symbols-outlined shrink-0" aria-hidden="true">error</span>
+                <p id="calc-error-msg" class="font-body text-body-md text-pure-white"></p>
+              </div>
+
+              <div class="relative bg-deep-navy border-2 border-outline overflow-hidden p-gutter-lg flex flex-col gap-gutter-sm">
+                <div class="crt-scanlines absolute inset-0 pointer-events-none"></div>
+                <div id="res-soal" class="katex-calc-soal relative z-10 overflow-x-auto py-gutter-xs"></div>
+                <div id="res-indef" class="katex-calc-res relative z-10 overflow-x-auto py-gutter-xs"></div>
+                <p id="res-def" class="relative z-10 font-label text-headline-md text-pure-white bg-pitch-black/80 border border-outline px-gutter-md py-gutter-sm w-fit tabular-nums"></p>
+              </div>
+
+              <div class="flex flex-col gap-gutter-sm">
+                <span class="font-label text-label-sm text-pure-white uppercase tracking-wider">LANGKAH PENYELESAIAN</span>
+                <ol id="res-steps" class="bg-pitch-black border border-outline p-gutter-md flex flex-col gap-gutter-xs font-body text-body-md text-light-gray list-decimal list-inside"></ol>
+                <div id="res-steps-detail" class="hidden bg-charcoal-gray border border-outline p-gutter-md flex flex-col gap-gutter-xs font-body text-body-md text-light-gray"></div>
+                <div class="flex justify-end">
+                  <button id="btn-steps-detail" type="button" aria-expanded="false" class="inline-flex items-center gap-gutter-xs bg-deep-navy text-pure-white border border-outline-strong px-gutter-md py-gutter-xs font-label text-label-sm uppercase tracking-wider hover:bg-primary transition-colors duration-state-change cursor-pointer">
+                    <span class="material-symbols-outlined" aria-hidden="true">expand_more</span>
+                    <span id="btn-steps-detail-label">Detail Langkah</span>
+                  </button>
+                </div>
+              </div>
+
+            <!-- Panel Verifikasi Turunan -->
+            <div id="verify-panel" class="flex flex-col gap-gutter-sm border-t border-outline pt-gutter-md">
+              <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+                <span class="font-label text-label-sm text-pure-white uppercase tracking-wider">VERIFIKASI: TURUNKAN F(x), BANDINGKAN DENGAN INTEGRAN</span>
+                <span id="res-verify-status" class="font-label text-label-sm text-pure-white bg-deep-navy border border-outline px-gutter-sm py-gutter-xs uppercase">VERIFIKASI LULUS</span>
+              </div>
+              <div class="overflow-x-auto border border-outline">
+                <table class="w-full text-left font-label text-label-sm">
+                  <thead class="bg-deep-navy text-pure-white border-b border-outline">
+                    <tr>
+                      <th class="px-gutter-md py-gutter-sm">x</th>
+                      <th class="px-gutter-md py-gutter-sm">f(x) (integran)</th>
+                      <th class="px-gutter-md py-gutter-sm">F′(x) (turunan hasil)</th>
+                      <th class="px-gutter-md py-gutter-sm">Status</th>
+                    </tr>
+                  </thead>
+                  <tbody id="res-verify-body" class="bg-pitch-black text-light-gray divide-y divide-outline tabular-nums"></tbody>
+                </table>
+              </div>
+            </div>
+            </div>
+          </div>
+        </section>
+      </div>
+
+    </main>
+
+    <!-- FOOTER WITH MARQUEE -->
+    <footer class="bg-pitch-black border-t-2 border-outline mt-gutter-xl">
+      <div class="border-b border-outline overflow-hidden py-gutter-sm bg-deep-navy/60">
+        <div class="animate-marquee font-label text-label-sm text-pure-white uppercase tracking-widest">
+          <span class="px-gutter-xl">INTEGRAL DASAR &amp; TEKNIK INTEGRASI</span>
+          <span class="px-gutter-xl">INTEGRAL DASAR &amp; TEKNIK INTEGRASI</span>
+          <span class="px-gutter-xl">INTEGRAL DASAR &amp; TEKNIK INTEGRASI</span>
+          <span class="px-gutter-xl">INTEGRAL DASAR &amp; TEKNIK INTEGRASI</span>
+          <span class="px-gutter-xl">INTEGRAL DASAR &amp; TEKNIK INTEGRASI</span>
+          <span class="px-gutter-xl">INTEGRAL DASAR &amp; TEKNIK INTEGRASI</span>
+        </div>
+      </div>
+          <div class="max-w-[1240px] mx-auto px-gutter-md md:px-page-margin py-gutter-md min-h-[48px]"></div>
+    </footer>
+
+  </div>
+
+  <!-- UNIFIED INTERACTIVE PROTOTYPE ENGINE -->
+  <script>
+    (function () {
+      /* ---------------- 1. TAB NAVIGATION ---------------- */
+      var views = {
+        beranda: document.getElementById("view-beranda"),
+        rumus: document.getElementById("view-rumus"),
+        latihan: document.getElementById("view-latihan"),
+        kalkulator: document.getElementById("view-kalkulator")
+      };
+      var navTabs = document.querySelectorAll(".nav-tab");
+
+      function switchTab(target) {
+        if (!views[target]) return;
+        Object.keys(views).forEach(function (key) {
+          if (key === target) {
+            views[key].classList.remove("hidden");
+          } else {
+            views[key].classList.add("hidden");
+          }
+        });
+        navTabs.forEach(function (btn) {
+          var isActive = btn.getAttribute("data-nav-target") === target;
+          btn.className = isActive
+            ? "nav-tab inline-flex items-center justify-center bg-primary text-on-primary border-2 border-outline-strong px-gutter-md py-gutter-sm font-label text-label-lg uppercase tracking-wider cursor-pointer transition-colors duration-state-change ease-state-change"
+            : "nav-tab inline-flex items-center justify-center bg-pitch-black text-light-gray border border-outline px-gutter-md py-gutter-sm font-label text-label-lg uppercase tracking-wider hover:bg-primary hover:border-outline-strong hover:text-pure-white cursor-pointer transition-colors duration-state-change ease-state-change";
+        });
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+
+      document.querySelectorAll("[data-nav-target]").forEach(function (el) {
+        el.addEventListener("click", function () {
+          switchTab(el.getAttribute("data-nav-target"));
+        });
+      });
+
+      /* ---------------- 2. RUMUS ENGINE (KaTeX) ---------------- */
+      var formulas = {
+        dasar: {
+          category: "KASUS E // INTEGRAL DASAR (KAIDAH PANGKAT PER SUKU)",
+          primary: "\\int a \\cdot x^n \\, dx = \\frac{a}{n + 1} x^{n + 1} + C",
+          secondary: "\\text{Integral Tentu: } \\int_{a}^{b} f(x) \\, dx = F(b) - F(a)",
+          gate: "LANGKAH: KAIDAH PANGKAT PER SUKU",
+          desc: "Digunakan untuk mencari integral dari fungsi aljabar sederhana dengan menaikkan pangkat x sebanyak satu, lalu membaginya dengan pangkat yang baru. Untuk integral tak tentu, hasilnya ditambah konstanta C. Sedangkan untuk integral tentu, nilainya dihitung dari selisih batas atas dan batas bawah.",
+          vars: ["a : Koefisien suku polinomial", "n : Pangkat variabel x (n \u2260 -1)", "a, b (batas) : Batas bawah & atas integral tentu", "C : Konstanta integrasi (khusus tak tentu)"],
+          edgecase: "Rumus ini <strong class=\"text-pure-white\">tidak berlaku jika pangkat n = -1</strong> karena penyebutnya menjadi nol (n + 1 = 0). Jika batas atas lebih kecil dari batas bawah, hasil integral tentu akan bernilai negatif. Konstanta + C hanya dipakai pada integral tak tentu."
+        },
+        substitusi1: {
+          category: "KASUS E // SUBSTITUSI 1 (BENTUK LINEAR)",
+          primary: "\\int (ax + b)^n \\, dx = \\frac{(ax + b)^{n + 1}}{a(n + 1)} + C",
+          secondary: "\\text{Langkah: } u = ax + b, \\quad dx = \\frac{du}{a}",
+          gate: "LANGKAH: u = ax + b, dx = du / a",
+          desc: "Digunakan untuk menghitung integral dari bentuk linear berpangkat, seperti (ax + b)\u207F. Bagian di dalam kurung dimisalkan sebagai u agar perhitungannya menjadi lebih sederhana seperti integral pangkat biasa, lalu dibagi dengan turunan dari ax + b.",
+          vars: ["u : ax + b (fungsi substitusi linear)", "a : Koefisien x (a \u2260 0)", "b : Konstanta penambah linear", "n : Pangkat (n \u2260 -1)"],
+          edgecase: "Rumus ini <strong class=\"text-pure-white\">tidak dapat digunakan jika n = -1</strong> karena menyebabkan pembagian dengan nol. Selain itu, nilai <strong class=\"text-pure-white\">a tidak boleh sama dengan 0</strong> karena jika a = 0, tidak ada variabel x yang perlu disubstitusi."
+        },
+        substitusi2: {
+          category: "KASUS E // SUBSTITUSI 2 (BENTUK KUADRATIK)",
+          primary: "\\int x(ax^2 + b)^n \\, dx = \\frac{(ax^2 + b)^{n + 1}}{2a(n + 1)} + C",
+          secondary: "\\text{Langkah: } u = ax^2 + b, \\quad du = 2ax \\, dx",
+          gate: "LANGKAH: u = ax\u00B2 + b, du = 2ax dx",
+          desc: "Digunakan untuk menyelesaikan integral yang memiliki bentuk kuadratik (ax\u00B2 + b)\u207F dan dikalikan dengan x di depannya. Dengan memisalkan u = ax\u00B2 + b, faktor x di luar kurung akan saling menyederhanakan dengan turunan u sehingga integral lebih mudah dihitung.",
+          vars: ["u : ax\u00B2 + b (fungsi substitusi kuadratik)", "du : 2ax dx (turunan dari u)", "a, b : Koefisien kuadratik (a \u2260 0)", "n : Pangkat (n \u2260 -1)"],
+          edgecase: "Sama seperti kaidah pangkat, rumus ini <strong class=\"text-pure-white\">tidak berlaku untuk n = -1</strong> karena menghasilkan pembagian dengan nol, dan nilai <strong class=\"text-pure-white\">a tidak boleh 0</strong>. Pastikan juga ada faktor x di depan kurung agar metode substitusi ini bisa dipakai."
+        },
+        parsial: {
+          category: "KASUS E // INTEGRAL PARSIAL",
+          primary: "\\int x(ax + b)^n \\, dx = \\frac{x(ax + b)^{n + 1}}{a(n + 1)} - \\frac{(ax + b)^{n + 2}}{a^2(n + 1)(n + 2)} + C",
+          secondary: "u = x, \\quad dv = (ax + b)^n \\, dx \\implies \\int u \\, dv = uv - \\int v \\, du",
+          gate: "LANGKAH: u = x, dv = (ax + b)\u207F dx",
+          desc: "Digunakan untuk menghitung integral dari perkalian dua fungsi, seperti x dikalikan (ax + b)\u207F, yang tidak bisa diselesaikan dengan substitusi biasa. Bagian x dipilih sebagai u agar hilang saat diturunkan, sedangkan bagian lainnya diintegralkan sebagai dv.",
+          vars: ["u = x : Faktor aljabar yang diturunkan (du = dx)", "dv = (ax + b)\u207F dx : Faktor yang diintegralkan menjadi v", "a, b : Koefisien linear (a \u2260 0)", "n : Pangkat (n \u2260 -1, n \u2260 -2)"],
+          edgecase: "Rumus ini <strong class=\"text-pure-white\">tidak berlaku jika n = -1 atau n = -2</strong> karena akan menyebabkan pembagian dengan nol pada langkah perhitungannya. Nilai <strong class=\"text-pure-white\">a juga tidak boleh 0</strong> agar bagian (ax + b) tetap bisa diintegralkan."
+        }
+      };
+
+      var fTabs = document.querySelectorAll(".formula-tab");
+      var fCat = document.getElementById("formula-category");
+      var fPri = document.getElementById("formula-primary");
+      var fSec = document.getElementById("formula-secondary");
+      var fGate = document.getElementById("formula-gate");
+      var fDesc = document.getElementById("formula-desc");
+      var fVars = document.getElementById("formula-vars");
+      var fEdge = document.getElementById("formula-edgecase");
+
+      function renderFormula(key) {
+        var data = formulas[key];
+        if (!data) return;
+        fCat.textContent = data.category;
+        if (fGate) fGate.textContent = data.gate;
+        fDesc.textContent = data.desc;
+        fEdge.innerHTML = data.edgecase;
+        if (window.katex) {
+          katex.render(data.primary, fPri, { displayMode: true, throwOnError: false });
+          katex.render(data.secondary, fSec, { displayMode: true, throwOnError: false });
+        } else {
+          fPri.textContent = data.primary;
+          fSec.textContent = data.secondary;
+        }
+        fVars.innerHTML = "";
+        data.vars.forEach(function (v) {
+          var li = document.createElement("li");
+          li.textContent = v;
+          fVars.appendChild(li);
+        });
+      }
+
+      fTabs.forEach(function (tab) {
+        tab.addEventListener("click", function () {
+          fTabs.forEach(function (t) {
+            t.setAttribute("aria-selected", "false");
+            t.className = "formula-tab bg-pitch-black text-light-gray border border-outline px-gutter-sm py-gutter-xs font-label text-label-sm uppercase tracking-wider hover:bg-primary hover:text-pure-white cursor-pointer";
+          });
+          tab.setAttribute("aria-selected", "true");
+          tab.className = "formula-tab bg-primary text-pure-white border border-outline-strong px-gutter-sm py-gutter-xs font-label text-label-sm uppercase tracking-wider cursor-pointer";
+          renderFormula(tab.getAttribute("data-formula-key"));
+        });
+      });
+
+      /* ---------------- 3. LATIHAN ENGINE ---------------- */
+      var questionBank = [
+        { topic: "INTEGRAL DASAR", prompt: "Tentukan nilai integral tentu berikut:", latex: "\\int_{0}^{2} (3x^2 - 2x) \\, dx", options: ["4", "4 + C", "8", "-4"], correct: 0, explain: "Antiturunannya F(x) = x\u00B3 - x\u00B2, sehingga F(2) - F(0) = (8 - 4) - 0 = 4. Integral tentu tidak memakai konstanta + C." },
+        { topic: "SUBSTITUSI 2", prompt: "Hitung hasil integral substitusi kuadratik berikut:", latex: "\\int_{0}^{1} x(x^2 + 1)^3 \\, dx", options: ["15 / 4", "15 / 8", "16 / 8", "7 / 8"], correct: 1, explain: "Misalkan u = x\u00B2 + 1 (du = 2x dx), maka antiturunannya (x\u00B2 + 1)\u2074 / 8. Pada batas [0, 1], nilainya (16 - 1) / 8 = 15 / 8." },
+        { topic: "SUBSTITUSI 1", prompt: "Tentukan hasil integral tak tentu bentuk linear berikut:", latex: "\\int (2x + 1)^3 \\, dx", options: ["(2x + 1)\u2074 / 8 + C", "(2x + 1)\u2074 / 4 + C", "(2x + 1)\u2074 / 2 + C", "3(2x + 1)\u00B2 + C"], correct: 0, explain: "Dengan u = 2x + 1 dan dx = du / 2, hasilnya (2x + 1)\u2074 / (2 \u00D7 4) + C = (2x + 1)\u2074 / 8 + C." },
+        { topic: "BATAS TERBALIK", prompt: "Berapakah nilai integral tentu dengan batas terbalik ini?", latex: "\\int_{2}^{0} x \\, dx", options: ["2", "0", "-2", "-4"], correct: 2, explain: "Antiturunannya F(x) = x\u00B2 / 2. Karena batas bawah (2) > batas atas (0), evaluasi F(0) - F(2) menghasilkan 0 - 2 = -2." },
+        { topic: "BATASAN SUBSTITUSI", prompt: "Mengapa pangkat n = -1 ditolak pada rumus substitusi berikut?", latex: "\\int (ax + b)^n \\, dx = \\frac{(ax + b)^{n+1}}{a(n+1)} + C", options: ["Karena hasilnya selalu nol", "Karena penyebut a(n + 1) menjadi nol", "Karena nilai a harus negatif", "Karena integralnya pasti divergen di x = 1"], correct: 1, explain: "Pada aturan pangkat substitusi, penyebutnya adalah a(n + 1). Saat n = -1, penyebut menjadi nol sehingga pembagian tidak terdefinisi." },
+        { topic: "INTEGRAL PARSIAL", prompt: "Manakah hasil yang benar untuk integral parsial berikut?", latex: "\\int x(x + 1)^2 \\, dx", options: ["x(x+1)\u00B3 / 3 - (x+1)\u2074 / 12 + C", "x(x+1)\u00B3 / 3 + (x+1)\u2074 / 12 + C", "(x+1)\u00B3 / 3 - (x+1)\u2074 / 4 + C", "x\u00B2(x+1)\u00B3 / 6 + C"], correct: 0, explain: "Pilih u = x (du = dx) dan dv = (x + 1)\u00B2 dx (v = (x + 1)\u00B3 / 3). Maka \u222B u dv = uv - \u222B v du = x(x+1)\u00B3 / 3 - (x+1)\u2074 / 12 + C." },
+        { topic: "INTEGRAL DASAR", prompt: "Tentukan antiturunan (integral tak tentu) dari fungsi berikut:", latex: "\\int (4x^3 - 6x + 5) \\, dx", options: ["x\u2074 - 3x\u00B2 + 5x + C", "12x\u00B2 - 6 + C", "x\u2074 - 6x\u00B2 + 5x + C", "x\u2074 - 3x\u00B2 + 5"], correct: 0, explain: "Terapkan kaidah pangkat per suku: (4/4)x\u2074 - (6/2)x\u00B2 + 5x + C = x\u2074 - 3x\u00B2 + 5x + C." },
+        { topic: "BATASAN PARSIAL", prompt: "Nilai n mana sajakah yang ditolak pada rumus parsial berikut?", latex: "\\int x(ax+b)^n \\, dx = \\frac{x(ax+b)^{n+1}}{a(n+1)} - \\frac{(ax+b)^{n+2}}{a^2(n+1)(n+2)} + C", options: ["n = -1 dan n = -2", "n = 0 dan n = 1", "n = 1 dan n = 2", "Semua bilangan bulat positif"], correct: 0, explain: "Penyebut memuat faktor (n + 1) dan (n + 2). Jika n = -1 atau n = -2, salah satu faktor penyebut bernilai nol sehingga pembagian tidak terdefinisi." }
+      ];
+
+      var SESSION_SIZE = 5, LETTERS = ["A", "B", "C", "D"], sessionNumber = 1, sessionQuestions = [], currentIdx = 0, choices = [], isFinished = false;
+      var qTabs = document.querySelectorAll(".q-tab");
+      var elSessionBadge = document.getElementById("session-badge");
+      var elTopic = document.getElementById("q-topic");
+      var elProgress = document.getElementById("q-progress");
+      var elPrompt = document.getElementById("q-prompt");
+      var elMath = document.getElementById("q-math");
+      var elOpts = document.querySelectorAll(".opt-btn");
+      var elFeedback = document.getElementById("q-feedback");
+      var elFbTitle = document.getElementById("q-feedback-title");
+      var elFbText = document.getElementById("q-feedback-text");
+      var elScore = document.getElementById("drill-score");
+      var elSummaryTotal = document.getElementById("summary-total");
+      var elSummaryList = document.getElementById("summary-list");
+      var elSummaryPanel = document.getElementById("summary-panel");
+      var elSummaryDivider = document.getElementById("summary-divider");
+
+      function shuffleArray(arr) {
+        var copy = arr.slice();
+        for (var i = copy.length - 1; i > 0; i--) {
+          var j = Math.floor(Math.random() * (i + 1));
+          var tmp = copy[i]; copy[i] = copy[j]; copy[j] = tmp;
+        }
+        return copy;
+      }
+
+      function buildSession(randomizeOrder) {
+        var pool = randomizeOrder ? shuffleArray(questionBank) : questionBank.slice();
+        var picked = pool.slice(0, SESSION_SIZE);
+        sessionQuestions = picked.map(function (item, idx) {
+          var indexedOpts = item.options.map(function (text, optIdx) { return { text: text, isCorrect: optIdx === item.correct }; });
+          var finalOpts = randomizeOrder ? shuffleArray(indexedOpts) : indexedOpts;
+          var newCorrect = 0;
+          var labeledOpts = finalOpts.map(function (opt, oIdx) {
+            if (opt.isCorrect) newCorrect = oIdx;
+            return LETTERS[oIdx] + ". " + opt.text;
+          });
+          var numStr = (idx + 1 < 10 ? "0" : "") + (idx + 1);
+          return { numberLabel: "NOMOR " + numStr, topic: item.topic, prompt: item.prompt, latex: item.latex, options: labeledOpts, correct: newCorrect, explain: item.explain };
+        });
+        choices = new Array(SESSION_SIZE).fill(null);
+        isFinished = false;
+        elSummaryPanel.classList.add("hidden");
+        elSummaryDivider.classList.add("hidden");
+        var sesStr = (sessionNumber < 10 ? "0" : "") + sessionNumber;
+        elSessionBadge.textContent = "DRILL-UNIT // SESI #" + sesStr;
+      }
+
+      function updateSummary() {
+        var score = 0, answeredCount = 0;
+        sessionQuestions.forEach(function (q, i) {
+          if (choices[i] !== null) { answeredCount += 1; if (choices[i] === q.correct) score += 1; }
+        });
+        if (!isFinished) {
+          elScore.textContent = "TERJAWAB: " + answeredCount + " / " + SESSION_SIZE;
+          elSummaryTotal.textContent = "TERJAWAB: " + answeredCount + " / " + SESSION_SIZE;
+          return;
+        }
+        elSummaryList.innerHTML = "";
+        sessionQuestions.forEach(function (q, i) {
+          var ch = choices[i], isAnswered = ch !== null, isCorrect = isAnswered && ch === q.correct;
+          var badgeText = !isAnswered ? "BELUM DIJAWAB" : (isCorrect ? "BENAR" : "SALAH");
+          var badgeClass = !isAnswered ? "bg-deep-navy text-light-gray border-outline" : (isCorrect ? "bg-primary text-pure-white border-outline-strong" : "bg-error text-on-error border-outline-strong");
+          var card = document.createElement("article");
+          card.className = "bg-pitch-black border border-outline p-gutter-md flex flex-col gap-gutter-xs";
+          var header = document.createElement("div");
+          header.className = "flex flex-wrap items-center justify-between gap-gutter-sm";
+          header.innerHTML = "<span class=\"font-label text-label-sm text-pure-white uppercase\">" + q.numberLabel + " // " + q.topic + "</span><span class=\"font-label text-label-sm border px-gutter-sm py-gutter-xs uppercase " + badgeClass + "\">" + badgeText + "</span>";
+          var mathLine = document.createElement("div");
+          mathLine.className = "text-pure-white py-gutter-xs";
+          if (window.katex) { katex.render(q.latex, mathLine, { displayMode: false, throwOnError: false }); } else { mathLine.textContent = q.latex; }
+          var answerLine = document.createElement("p");
+          answerLine.className = "font-body text-body-md text-light-gray text-pretty";
+          answerLine.innerHTML = (isAnswered ? "<strong class=\"text-pure-white\">Jawaban Anda:</strong> " + q.options[ch] + " &mdash; " : "") + "<strong class=\"text-pure-white\">Kunci:</strong> " + q.options[q.correct];
+          var explainLine = document.createElement("p");
+          explainLine.className = "font-body text-body-md text-light-gray text-pretty";
+          explainLine.innerHTML = "<strong class=\"text-pure-white\">Penjelasan:</strong> " + q.explain;
+          card.appendChild(header); card.appendChild(mathLine); card.appendChild(answerLine); card.appendChild(explainLine);
+          elSummaryList.appendChild(card);
+        });
+        elScore.textContent = "SKOR: " + score + " / " + SESSION_SIZE;
+        elSummaryTotal.textContent = "TERJAWAB: " + answeredCount + " / " + SESSION_SIZE;
+      }
+
+      function renderQuestion(idx) {
+        currentIdx = idx;
+        var q = sessionQuestions[idx], chosen = choices[idx];
+        qTabs.forEach(function (t, i) {
+          if (i === idx) {
+            t.className = "q-tab bg-primary text-pure-white border border-outline-strong px-gutter-sm py-gutter-xs font-label text-label-sm uppercase cursor-pointer";
+          } else if (choices[i] !== null) {
+            t.className = "q-tab bg-deep-navy text-pure-white border border-outline-strong px-gutter-sm py-gutter-xs font-label text-label-sm uppercase hover:bg-primary cursor-pointer";
+          } else {
+            t.className = "q-tab bg-pitch-black text-light-gray border border-outline px-gutter-sm py-gutter-xs font-label text-label-sm uppercase hover:bg-primary hover:text-pure-white cursor-pointer";
+          }
+        });
+        elTopic.textContent = q.numberLabel + " // " + q.topic;
+        elProgress.textContent = "SOAL " + (idx + 1) + " DARI " + SESSION_SIZE;
+        elPrompt.textContent = q.prompt;
+        if (window.katex) { katex.render(q.latex, elMath, { displayMode: true, throwOnError: false }); } else { elMath.textContent = q.latex; }
+        elOpts.forEach(function (btn, i) {
+          btn.textContent = q.options[i];
+          if (!isFinished) {
+            btn.className = chosen === i
+              ? "opt-btn bg-primary text-pure-white border-2 border-outline-strong p-gutter-md text-left font-label text-label-lg cursor-pointer"
+              : "opt-btn bg-pitch-black text-pure-white border-2 border-outline p-gutter-md text-left font-label text-label-lg hover:bg-primary hover:border-outline-strong transition-colors duration-state-change cursor-pointer";
+          } else {
+            if (i === q.correct) btn.className = "opt-btn bg-primary text-pure-white border-2 border-outline-strong p-gutter-md text-left font-label text-label-lg cursor-pointer";
+            else if (i === chosen && chosen !== q.correct) btn.className = "opt-btn bg-error text-on-error border-2 border-outline-strong p-gutter-md text-left font-label text-label-lg cursor-pointer";
+            else btn.className = "opt-btn bg-pitch-black text-light-gray border border-outline p-gutter-md text-left font-label text-label-lg opacity-70 cursor-pointer";
+          }
+        });
+        if (!isFinished || chosen === null) {
+          elFeedback.classList.add("hidden");
+        } else {
+          elFeedback.classList.remove("hidden");
+          elFbTitle.textContent = chosen === q.correct ? "JAWABAN BENAR // VERIFIED" : "JAWABAN SALAH // PERIKSA PENJELASAN";
+          elFbText.textContent = q.explain;
+        }
+      }
+
+      function randomizeNewSession() {
+        sessionNumber += 1;
+        buildSession(true);
+        renderQuestion(0);
+        updateSummary();
+      }
+
+      qTabs.forEach(function (t) { t.addEventListener("click", function () { renderQuestion(parseInt(t.getAttribute("data-q-idx"), 10)); }); });
+      elOpts.forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          if (isFinished) return;
+          choices[currentIdx] = parseInt(btn.getAttribute("data-opt-idx"), 10);
+          renderQuestion(currentIdx);
+          updateSummary();
+        });
+      });
+      document.getElementById("btn-next").addEventListener("click", function () { renderQuestion((currentIdx + 1) % sessionQuestions.length); });
+      document.getElementById("btn-finish").addEventListener("click", function () {
+        isFinished = true;
+        elSummaryDivider.classList.remove("hidden");
+        elSummaryPanel.classList.remove("hidden");
+        renderQuestion(currentIdx);
+        updateSummary();
+        elSummaryPanel.scrollIntoView({ behavior: "smooth" });
+      });
+      document.getElementById("btn-reset").addEventListener("click", randomizeNewSession);
+      document.getElementById("btn-randomize-after").addEventListener("click", function () {
+        randomizeNewSession();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+
+      /* ---------------- 4. KALKULATOR ENGINE ---------------- */
+            var selType = document.getElementById("calc-type");
+      var wrapTerms = document.getElementById("wrap-terms"), termsList = document.getElementById("terms-list");
+      var btnAddTerm = document.getElementById("btn-add-term"), btnAddConst = document.getElementById("btn-add-const");
+      var wrapParams = document.getElementById("wrap-params");
+      var lblA = document.getElementById("lbl-a"), lblB = document.getElementById("lbl-b"), lblThird = document.getElementById("lbl-third");
+      var inpA = document.getElementById("inp-a"), inpB = document.getElementById("inp-b"), inpThird = document.getElementById("inp-third"), inpLow = document.getElementById("inp-low"), inpHigh = document.getElementById("inp-high");
+      var errBox = document.getElementById("calc-error"), errMsg = document.getElementById("calc-error-msg"), resMode = document.getElementById("res-mode-badge"), resSoal = document.getElementById("res-soal");
+      var resIndef = document.getElementById("res-indef"), resDef = document.getElementById("res-def"), resSteps = document.getElementById("res-steps");
+      var resStepsDetail = document.getElementById("res-steps-detail"), btnStepsDetail = document.getElementById("btn-steps-detail"), btnStepsDetailLabel = document.getElementById("btn-steps-detail-label");
+
+      var terms = [
+        { coef: 3, pow: 2, custom: false },
+        { coef: -2, pow: 1, custom: false }
+      ];
+      var presetPowers = [0, 1, 2, 3, 4, 5, 0.5, -2];
+
+      function fmt(num) {
+        if (Math.abs(num) < 1e-9) return "0";
+        return String(Math.round(num * 10000) / 10000);
+      }
+
+      function termSuffixLatex(pow) {
+        if (Math.abs(pow) < 1e-9) return "";
+        if (Math.abs(pow - 1) < 1e-9) return "x";
+        return "x^{" + fmt(pow) + "}";
+      }
+
+      function termSuffixText(pow) {
+        if (Math.abs(pow) < 1e-9) return "";
+        if (Math.abs(pow - 1) < 1e-9) return "x";
+        if (Math.abs(pow - 2) < 1e-9) return "x\u00B2";
+        if (Math.abs(pow - 3) < 1e-9) return "x\u00B3";
+        if (Math.abs(pow - 4) < 1e-9) return "x\u2074";
+        return "x^" + fmt(pow);
+      }
+
+      function polyLatex(items) {
+        var out = "";
+        items.forEach(function (item) {
+          var coef = item[0], suf = item[1];
+          if (Math.abs(coef) < 1e-9) return;
+          var absVal = Math.abs(coef);
+          var coefTxt = (suf !== "" && Math.abs(absVal - 1) < 1e-9) ? "" : fmt(absVal);
+          var termTxt = coefTxt + suf;
+          if (out === "") {
+            out = (coef < 0 ? "-" : "") + termTxt;
+          } else {
+            out += (coef < 0 ? " - " : " + ") + termTxt;
+          }
+        });
+        return out === "" ? "0" : out;
+      }
+
+      function polyText(items) {
+        var out = "";
+        items.forEach(function (item) {
+          var coef = item[0], suf = item[1];
+          if (Math.abs(coef) < 1e-9) return;
+          var absVal = Math.abs(coef);
+          var coefTxt = (suf !== "" && Math.abs(absVal - 1) < 1e-9) ? "" : fmt(absVal);
+          var termTxt = coefTxt + suf;
+          if (out === "") {
+            out = (coef < 0 ? "-" : "") + termTxt;
+          } else {
+            out += (coef < 0 ? " - " : " + ") + termTxt;
+          }
+        });
+        return out === "" ? "0" : out;
+      }
+
+      function renderLatex(el, latex, fallback) {
+        if (window.katex) {
+          katex.render("\\displaystyle " + latex, el, { displayMode: false, throwOnError: false });
+        } else {
+          el.textContent = fallback;
+        }
+      }
+
+      function termPreviewText(tm) {
+        if (isNaN(tm.coef) || Math.abs(tm.coef) < 1e-9) return "0 (diabaikan)";
+        var txt = polyText([[tm.coef, termSuffixText(tm.pow)]]);
+        return Math.abs(tm.pow) < 1e-9 ? txt + " (konstanta)" : txt;
+      }
+
+      function renderTermsList() {
+        if (!termsList) return;
+        termsList.innerHTML = "";
+        terms.forEach(function (tm, idx) {
+          var row = document.createElement("div");
+          row.className = "bg-pitch-black border border-outline p-gutter-sm flex flex-col gap-gutter-xs";
+
+          var topRow = document.createElement("div");
+          topRow.className = "flex items-center justify-between gap-gutter-sm";
+
+          var badge = document.createElement("span");
+          badge.className = "font-label text-label-sm text-pure-white uppercase tracking-wider";
+          badge.textContent = "Suku " + (idx + 1) + " : " + termPreviewText(tm);
+
+          var delBtn = document.createElement("button");
+          delBtn.type = "button";
+          delBtn.setAttribute("aria-label", "Hapus suku " + (idx + 1));
+          delBtn.disabled = terms.length <= 1;
+          delBtn.className = terms.length <= 1
+            ? "inline-flex items-center justify-center border border-outline px-gutter-xs py-0.5 font-label text-label-sm text-light-gray opacity-40 cursor-not-allowed"
+            : "inline-flex items-center justify-center border border-outline px-gutter-xs py-0.5 font-label text-label-sm text-light-gray hover:bg-error hover:text-pure-white hover:border-outline-strong transition-colors cursor-pointer";
+          delBtn.innerHTML = "<span class=\"material-symbols-outlined\" aria-hidden=\"true\">close</span>";
+          delBtn.addEventListener("click", function () {
+            if (terms.length <= 1) return;
+            terms.splice(idx, 1);
+            renderTermsList();
+            solveCalc();
+          });
+
+          topRow.appendChild(badge);
+          topRow.appendChild(delBtn);
+
+          var grid = document.createElement("div");
+          grid.className = "grid grid-cols-2 gap-gutter-sm items-end";
+
+          var coefWrap = document.createElement("div");
+          coefWrap.className = "flex flex-col gap-gutter-xs";
+          var coefLbl = document.createElement("label");
+          coefLbl.className = "font-label text-label-sm text-light-gray uppercase";
+          coefLbl.textContent = "Koefisien (a)";
+          var coefInp = document.createElement("input");
+          coefInp.type = "number";
+          coefInp.step = "any";
+          coefInp.value = isNaN(tm.coef) ? "" : String(tm.coef);
+          coefInp.className = "w-full bg-charcoal-gray text-pure-white border-2 border-outline px-gutter-sm py-gutter-xs min-h-12 font-label text-body-lg font-bold tabular-nums focus:border-outline-strong focus:outline-none";
+          coefInp.addEventListener("input", function () {
+            tm.coef = coefInp.value.trim() === "" ? NaN : parseFloat(coefInp.value);
+            badge.textContent = "Suku " + (idx + 1) + " : " + termPreviewText(tm);
+            solveCalc();
+          });
+          coefWrap.appendChild(coefLbl);
+          coefWrap.appendChild(coefInp);
+
+          var powWrap = document.createElement("div");
+          powWrap.className = "flex flex-col gap-gutter-xs";
+          var powLbl = document.createElement("label");
+          powLbl.className = "font-label text-label-sm text-light-gray uppercase";
+          powLbl.textContent = "Pangkat x (n)";
+
+          var isPreset = !tm.custom && presetPowers.some(function (p) { return Math.abs(p - tm.pow) < 1e-9; });
+          var powSel = document.createElement("select");
+          powSel.className = "w-full bg-charcoal-gray text-pure-white border-2 border-outline px-gutter-sm py-gutter-xs min-h-12 font-label text-body-md font-bold focus:border-outline-strong focus:outline-none";
+          var opts = [
+            { val: "0", txt: "0 (Konstanta)" },
+            { val: "1", txt: "1 (x)" },
+            { val: "2", txt: "2 (x\u00B2)" },
+            { val: "3", txt: "3 (x\u00B3)" },
+            { val: "4", txt: "4 (x\u2074)" },
+            { val: "5", txt: "5 (x\u2075)" },
+            { val: "0.5", txt: "0.5 (\u221Ax)" },
+            { val: "-2", txt: "-2 (x\u207B\u00B2)" },
+            { val: "custom", txt: "Pangkat Lain..." }
+          ];
+          opts.forEach(function (o) {
+            var opt = document.createElement("option");
+            opt.value = o.val;
+            opt.textContent = o.txt;
+            if ((isPreset && o.val !== "custom" && Math.abs(parseFloat(o.val) - tm.pow) < 1e-9) || (!isPreset && o.val === "custom")) {
+              opt.selected = true;
+            }
+            powSel.appendChild(opt);
+          });
+
+          var powCustomInp = document.createElement("input");
+          powCustomInp.type = "number";
+          powCustomInp.step = "any";
+          powCustomInp.placeholder = "Isi pangkat n";
+          powCustomInp.value = isNaN(tm.pow) ? "" : String(tm.pow);
+          powCustomInp.className = (isPreset ? "hidden " : "") + "w-full bg-charcoal-gray text-pure-white border-2 border-outline px-gutter-sm py-gutter-xs min-h-10 font-label text-body-md font-bold tabular-nums focus:border-outline-strong focus:outline-none mt-gutter-xs";
+
+          powSel.addEventListener("change", function () {
+            if (powSel.value === "custom") {
+              tm.custom = true;
+              powCustomInp.classList.remove("hidden");
+              powCustomInp.value = isNaN(tm.pow) ? "4" : String(tm.pow);
+              tm.pow = parseFloat(powCustomInp.value || "4");
+            } else {
+              tm.custom = false;
+              powCustomInp.classList.add("hidden");
+              tm.pow = parseFloat(powSel.value);
+            }
+            badge.textContent = "Suku " + (idx + 1) + " : " + termPreviewText(tm);
+            solveCalc();
+          });
+
+          powCustomInp.addEventListener("input", function () {
+            tm.pow = powCustomInp.value.trim() === "" ? NaN : parseFloat(powCustomInp.value);
+            badge.textContent = "Suku " + (idx + 1) + " : " + termPreviewText(tm);
+            solveCalc();
+          });
+
+          powWrap.appendChild(powLbl);
+          powWrap.appendChild(powSel);
+          powWrap.appendChild(powCustomInp);
+
+          grid.appendChild(coefWrap);
+          grid.appendChild(powWrap);
+
+          row.appendChild(topRow);
+          row.appendChild(grid);
+          termsList.appendChild(row);
+        });
+      }
+
+      function updateCalcLabels() {
+        var t = selType.value;
+        if (t === "dasar") {
+          wrapTerms.classList.remove("hidden");
+          wrapParams.classList.add("hidden");
+        } else {
+          wrapTerms.classList.add("hidden");
+          wrapParams.classList.remove("hidden");
+          lblA.textContent = "a (koef)";
+          lblB.textContent = "b (konst)";
+          lblThird.textContent = "n (pangkat)";
+        }
+      }
+
+      var verifyPanel = document.getElementById("verify-panel"), resVerifyBody = document.getElementById("res-verify-body"), resVerifyStatus = document.getElementById("res-verify-status");
+
+      function isIntVal(v) {
+        return isFinite(v) && Math.abs(v - Math.round(v)) < 1e-9;
+      }
+
+      function gcdBig(a, b) {
+        a = a < 0n ? -a : a;
+        b = b < 0n ? -b : b;
+        while (b !== 0n) {
+          var t = a % b;
+          a = b;
+          b = t;
+        }
+        return a === 0n ? 1n : a;
+      }
+
+      function normFrac(n, d) {
+        if (d === 0n) return null;
+        if (d < 0n) { n = -n; d = -d; }
+        var g = gcdBig(n, d);
+        return { n: n / g, d: d / g };
+      }
+
+      function toFrac(val) {
+        if (!isFinite(val) || typeof BigInt === "undefined") return null;
+        var s = String(val);
+        if (s.indexOf("e") !== -1 || s.indexOf("E") !== -1) {
+          if (Math.abs(val) < 1e-12) return { n: 0n, d: 1n };
+          return null;
+        }
+        if (s.indexOf(".") === -1) return { n: BigInt(s), d: 1n };
+        var parts = s.split(".");
+        var decLen = parts[1].length;
+        if (decLen > 9) return null;
+        var sign = parts[0].charAt(0) === "-" ? -1n : 1n;
+        var intPart = parts[0].replace("-", "");
+        var den = 10n ** BigInt(decLen);
+        var num = sign * (BigInt(intPart || "0") * den + BigInt(parts[1]));
+        return normFrac(num, den);
+      }
+
+      function rAdd(a, b) { return (!a || !b) ? null : normFrac(a.n * b.d + b.n * a.d, a.d * b.d); }
+      function rSub(a, b) { return (!a || !b) ? null : normFrac(a.n * b.d - b.n * a.d, a.d * b.d); }
+      function rMul(a, b) { return (!a || !b) ? null : normFrac(a.n * b.n, a.d * b.d); }
+      function rDiv(a, b) { return (!a || !b || b.n === 0n) ? null : normFrac(a.n * b.d, a.d * b.n); }
+      function rPowInt(base, exp) {
+        if (!base || !isIntVal(exp)) return null;
+        var k = Math.round(exp);
+        if (k === 0) return { n: 1n, d: 1n };
+        if (k < 0) {
+          if (base.n === 0n) return null;
+          base = normFrac(base.d, base.n);
+          k = -k;
+        }
+        if (k > 30) return null;
+        var res = { n: 1n, d: 1n };
+        for (var i = 0; i < k; i++) {
+          res = normFrac(res.n * base.n, res.d * base.d);
+        }
+        return res;
+      }
+
+      function fmtFracOnly(fr) {
+        if (!fr) return "";
+        if (fr.d === 1n) return String(fr.n);
+        return String(fr.n) + "/" + String(fr.d);
+      }
+
+      function fmtExact(fr, floatVal) {
+        if (fr && fr.d !== 1n) {
+          return fmtFracOnly(fr) + " (\u2248 " + fmt(floatVal) + ")";
+        }
+        if (fr && fr.d === 1n) {
+          return String(fr.n);
+        }
+        return fmt(floatVal);
+      }
+
+      function fmtExactLatex(fr, floatVal) {
+        if (fr && fr.d !== 1n) {
+          var sgn = fr.n < 0n ? "-" : "";
+          var absN = fr.n < 0n ? -fr.n : fr.n;
+          return sgn + "\\frac{" + String(absN) + "}{" + String(fr.d) + "} \\approx " + fmt(floatVal);
+        }
+        if (fr && fr.d === 1n) {
+          return String(fr.n);
+        }
+        return fmt(floatVal);
+      }
+
+      function showCalcError(msg) {
+        errMsg.textContent = msg; errBox.classList.remove("hidden");
+        resSoal.textContent = "SOAL: INPUT TIDAK VALID";
+        resIndef.textContent = "INPUT DITOLAK"; resDef.textContent = "TIDAK DAPAT DIHITUNG";
+        resSteps.innerHTML = "<li>" + msg + "</li>";
+        if (resStepsDetail) resStepsDetail.innerHTML = "<p>" + msg + "</p>";
+        if (verifyPanel) verifyPanel.classList.add("hidden");
+        if (resVerifyBody) resVerifyBody.innerHTML = "";
+      }
+
+      function solveCalc() {
+        errBox.classList.add("hidden");
+        var t = selType.value;
+        var hasLow = inpLow.value.trim() !== "", hasHigh = inpHigh.value.trim() !== "";
+        if (hasLow !== hasHigh) { showCalcError("Isi kedua batas (a dan b) untuk integral tentu, atau kosongkan keduanya untuk integral tak tentu."); return; }
+        var isDef = hasLow && hasHigh, low = isDef ? parseFloat(inpLow.value) : 0, high = isDef ? parseFloat(inpHigh.value) : 0;
+        if (isDef && (!isFinite(low) || !isFinite(high))) { showCalcError("Batas integral harus berupa angka valid."); return; }
+        var I_min = Math.min(low, high), I_max = Math.max(low, high), EPS = 1e-9;
+        var boundsLatex = isDef ? "\\int_{" + fmt(low) + "}^{" + fmt(high) + "} " : "\\int ";
+        var boundsTxt = isDef ? "\u222B[" + fmt(low) + ".." + fmt(high) + "] " : "\u222B ";
+        var f, F, steps = [], details = [], soalLatex = "", soalTxt = "", indefLatex = "", indefTxt = "";
+        var defExactFrac = null, extraExactInfo = null;
+        function addBookStep(title, latex, note) {
+          details.push({ title: title, latex: latex, note: note || "" });
+        }
+        function powerRuleStep(coef, pow) {
+          var newPow = pow + 1;
+          var resCoef = coef / newPow;
+          var xIn = termSuffixLatex(pow);
+          var xOut = termSuffixLatex(newPow);
+          return "\\int " + fmt(coef) + xIn + " \\, dx = \\frac{" + fmt(coef) + "}{" + fmt(pow) + " + 1} " + xOut + " = " + fmt(resCoef) + xOut;
+        }
+
+        if (t === "dasar") {
+          for (var i = 0; i < terms.length; i++) {
+            if (isNaN(terms[i].coef) || isNaN(terms[i].pow)) {
+              showCalcError("Semua koefisien dan pangkat suku wajib diisi angka valid."); return;
+            }
+            if (Math.abs(terms[i].pow + 1) < 1e-9 && Math.abs(terms[i].coef) >= 1e-9) {
+              showCalcError("Pangkat n = -1 tidak didukung pada kaidah pangkat karena penyebut (n + 1) menjadi nol."); return;
+            }
+          }
+          var activeTerms = terms.filter(function (tm) { return Math.abs(tm.coef) >= 1e-9; });
+          var hasNegPow = activeTerms.some(function (tm) { return tm.pow < -EPS; });
+          var hasFracPow = activeTerms.some(function (tm) { return !isIntVal(tm.pow); });
+
+          if (isDef) {
+            if (hasNegPow && I_min <= EPS && -EPS <= I_max) {
+              showCalcError("Integral tentu tidak dapat dihitung: integran tidak terdefinisi di x = 0 yang berada di dalam batas [" + fmt(I_min) + ", " + fmt(I_max) + "] (integral divergen)."); return;
+            }
+            if (hasFracPow && I_min < -EPS) {
+              showCalcError("Integral tentu tidak dapat dihitung: pangkat non-bulat tidak terdefinisi untuk x < 0 pada batas [" + fmt(I_min) + ", " + fmt(I_max) + "]."); return;
+            }
+          }
+
+          f = function (x) {
+            var sum = 0;
+            activeTerms.forEach(function (tm) { sum += tm.coef * Math.pow(x, tm.pow); });
+            return sum;
+          };
+          F = function (x) {
+            var sum = 0;
+            activeTerms.forEach(function (tm) { sum += (tm.coef / (tm.pow + 1)) * Math.pow(x, tm.pow + 1); });
+            return sum;
+          };
+
+          if (isDef && !hasFracPow) {
+            var fLow = toFrac(low), fHigh = toFrac(high);
+            if (fLow && fHigh) {
+              var acc = { n: 0n, d: 1n };
+              for (var ti = 0; ti < activeTerms.length; ti++) {
+                var tm = activeTerms[ti];
+                var fc = toFrac(tm.coef);
+                var fp = Math.round(tm.pow) + 1;
+                var fd = toFrac(fp);
+                var pH = rPowInt(fHigh, fp), pL = rPowInt(fLow, fp);
+                var termDiff = rMul(rDiv(fc, fd), rSub(pH, pL));
+                acc = rAdd(acc, termDiff);
+              }
+              defExactFrac = acc;
+            }
+          }
+
+          var exprL = polyLatex(activeTerms.map(function (tm) { return [tm.coef, termSuffixLatex(tm.pow)]; }));
+          var exprT = polyText(activeTerms.map(function (tm) { return [tm.coef, termSuffixText(tm.pow)]; }));
+          indefLatex = polyLatex(activeTerms.map(function (tm) { return [tm.coef / (tm.pow + 1), termSuffixLatex(tm.pow + 1)]; }));
+          indefTxt = polyText(activeTerms.map(function (tm) { return [tm.coef / (tm.pow + 1), termSuffixText(tm.pow + 1)]; }));
+          soalLatex = boundsLatex + (activeTerms.length > 1 ? "(" + exprL + ")" : exprL) + " \\, dx";
+          soalTxt = boundsTxt + (activeTerms.length > 1 ? "(" + exprT + ")" : exprT) + " dx";
+          steps.push("Integralkan setiap suku yang tidak bernilai nol pada (" + exprT + ").");
+          steps.push("Antiturunan lengkap: F(x) = " + (indefTxt === "0" ? "C" : indefTxt + " + C") + ".");
+          if (!isDef && (hasNegPow || hasFracPow)) {
+            var domNote = hasNegPow ? "Catatan domain: hasil berlaku pada interval yang tidak memuat x = 0." : "Catatan domain: hasil berlaku pada interval x \u2265 0.";
+            steps.push(domNote);
+          }
+          addBookStep("1. Gunakan kaidah pangkat dasar untuk setiap suku:", "\\int a \\, x^n \\, dx = \\frac{a}{n + 1} x^{n + 1} + C");
+          if (activeTerms.length > 0) {
+            var termSteps = activeTerms.map(function (tm) { return powerRuleStep(tm.coef, tm.pow); });
+            addBookStep("2. Hitung integral tiap suku:", termSteps.join(" \\\\ "));
+          }
+          addBookStep("3. Gabungkan hasil dan tambahkan konstanta + C:", indefLatex === "0" ? "F(x) = C" : "F(x) = " + indefLatex + " + C", !isDef && (hasNegPow || hasFracPow) ? (hasNegPow ? "Berlaku pada interval yang tidak memuat x = 0." : "Berlaku pada interval x \u2265 0.") : "");
+        } else {
+          var a = parseFloat(inpA.value || "0");
+          var b = parseFloat(inpB.value || "0");
+          var third = parseFloat(inpThird.value || "0");
+          if (isNaN(a) || isNaN(b) || isNaN(third)) {
+            showCalcError("Semua parameter koefisien dan pangkat wajib diisi angka valid."); return;
+          }
+          if (t === "substitusi1") {
+            var n = third;
+            if (a === 0) { showCalcError("Koefisien a tidak boleh 0 pada Substitusi 1 (dx = du / a tidak terdefinisi)."); return; }
+            if (n === -1) { showCalcError("Input n = -1 tidak didukung pada Substitusi 1 karena menyebabkan pembagian dengan nol."); return; }
+            var lin1L = polyLatex([[a, "x"], [b, ""]]);
+            var lin1T = polyText([[a, "x"], [b, ""]]);
+            var x0_s1 = -b / a;
+            if (isDef) {
+              if (n < -EPS && I_min - EPS <= x0_s1 && x0_s1 <= I_max + EPS) {
+                showCalcError("Integral tentu tidak dapat dihitung: basis (" + lin1T + ") bernilai 0 di x = " + fmt(x0_s1) + " yang berada di dalam batas [" + fmt(I_min) + ", " + fmt(I_max) + "] (integral divergen)."); return;
+              }
+              if (!isIntVal(n) && ((a * I_min + b) < -EPS || (a * I_max + b) < -EPS)) {
+                showCalcError("Integral tentu tidak dapat dihitung: basis (" + lin1T + ") bernilai negatif pada sebagian batas [" + fmt(I_min) + ", " + fmt(I_max) + "] untuk pangkat non-bulat."); return;
+              }
+            }
+            f = function (x) { return Math.pow(a * x + b, n); };
+            F = function (x) { return Math.pow(a * x + b, n + 1) / (a * (n + 1)); };
+            if (isDef && isIntVal(n)) {
+              var fa = toFrac(a), fb = toFrac(b), fLow1 = toFrac(low), fHigh1 = toFrac(high);
+              if (fa && fb && fLow1 && fHigh1) {
+                var u1F = rAdd(rMul(fa, fLow1), fb), u2F = rAdd(rMul(fa, fHigh1), fb);
+                var np1 = Math.round(n) + 1;
+                defExactFrac = rDiv(rSub(rPowInt(u2F, np1), rPowInt(u1F, np1)), rMul(fa, toFrac(np1)));
+              }
+            }
+            soalLatex = boundsLatex + "(" + lin1L + ")^{" + fmt(n) + "} \\, dx";
+            soalTxt = boundsTxt + "(" + lin1T + ")^" + fmt(n) + " dx";
+            indefLatex = "\\frac{(" + lin1L + ")^{" + fmt(n + 1) + "}}{" + fmt(a * (n + 1)) + "}";
+            indefTxt = "(" + lin1T + ")^" + fmt(n + 1) + " / " + fmt(a * (n + 1));
+            steps.push("Misalkan u = " + lin1T + ", maka du = " + fmt(a) + " dx \u21D2 dx = du / " + fmt(a) + ".");
+            steps.push("Antiturunan lengkap: F(x) = " + indefTxt + " + C.");
+            if (!isDef && (n < -EPS || !isIntVal(n))) {
+              steps.push(n < -EPS ? "Catatan domain: hasil berlaku pada interval yang tidak memuat x = " + fmt(x0_s1) + " (basis = 0)." : "Catatan domain: hasil berlaku pada interval di mana " + lin1T + " \u2265 0.");
+            }
+            addBookStep("1. Tentukan pemisalan u dan turunannya:", "u = " + lin1L + " \\implies \\frac{du}{dx} = " + fmt(a) + " \\implies dx = \\frac{du}{" + fmt(a) + "}");
+            addBookStep("2. Substitusi ke integral dan integralkan terhadap u:", "\\int u^{" + fmt(n) + "} \\cdot \\frac{du}{" + fmt(a) + "} = \\frac{1}{" + fmt(a) + "} \\cdot \\frac{u^{" + fmt(n + 1) + "}}{" + fmt(n + 1) + "} = \\frac{u^{" + fmt(n + 1) + "}}{" + fmt(a * (n + 1)) + "}");
+            addBookStep("3. Kembalikan u = " + lin1T + " dan tambahkan + C:", "F(x) = " + indefLatex + " + C", !isDef && (n < -EPS || !isIntVal(n)) ? (n < -EPS ? "Berlaku pada interval tanpa x = " + fmt(x0_s1) + "." : "Berlaku pada interval " + lin1T + " \u2265 0.") : "");
+          } else if (t === "substitusi2") {
+            var n2 = third;
+            if (a === 0) { showCalcError("Koefisien a tidak boleh 0 pada Substitusi 2."); return; }
+            if (n2 === -1) { showCalcError("Input n = -1 tidak didukung pada Substitusi 2 karena pembagian dengan nol pada 2a(n + 1)."); return; }
+            var quad2L = polyLatex([[a, "x^{2}"], [b, ""]]);
+            var quad2T = polyText([[a, "x\u00B2"], [b, ""]]);
+            var r2 = -b / a;
+            if (isDef) {
+              if (n2 < -EPS && r2 >= -EPS) {
+                var rPos = r2 <= EPS ? 0 : Math.sqrt(r2), rNeg = -rPos;
+                if ((I_min - EPS <= rPos && rPos <= I_max + EPS) || (I_min - EPS <= rNeg && rNeg <= I_max + EPS)) {
+                  var badRoot = (I_min - EPS <= rPos && rPos <= I_max + EPS) ? rPos : rNeg;
+                  showCalcError("Integral tentu tidak dapat dihitung: basis (" + quad2T + ") bernilai 0 di x = " + fmt(badRoot) + " yang berada di dalam batas [" + fmt(I_min) + ", " + fmt(I_max) + "] (integral divergen)."); return;
+                }
+              }
+              if (!isIntVal(n2)) {
+                var qMin = Math.min(a * I_min * I_min + b, a * I_max * I_max + b, (I_min <= 0 && 0 <= I_max) ? b : Infinity);
+                if (qMin < -EPS) {
+                  showCalcError("Integral tentu tidak dapat dihitung: basis (" + quad2T + ") bernilai negatif pada sebagian batas [" + fmt(I_min) + ", " + fmt(I_max) + "] untuk pangkat non-bulat."); return;
+                }
+              }
+            }
+            f = function (x) { return x * Math.pow(a * x * x + b, n2); };
+            F = function (x) { return Math.pow(a * x * x + b, n2 + 1) / (2 * a * (n2 + 1)); };
+            if (isDef && isIntVal(n2)) {
+              var fa2 = toFrac(a), fb2 = toFrac(b), fLow2 = toFrac(low), fHigh2 = toFrac(high);
+              if (fa2 && fb2 && fLow2 && fHigh2) {
+                var u1F2 = rAdd(rMul(fa2, rPowInt(fLow2, 2)), fb2), u2F2 = rAdd(rMul(fa2, rPowInt(fHigh2, 2)), fb2);
+                var n2p1 = Math.round(n2) + 1;
+                defExactFrac = rDiv(rSub(rPowInt(u2F2, n2p1), rPowInt(u1F2, n2p1)), rMul(toFrac(2), rMul(fa2, toFrac(n2p1))));
+              }
+            }
+            soalLatex = boundsLatex + "x(" + quad2L + ")^{" + fmt(n2) + "} \\, dx";
+            soalTxt = boundsTxt + "x(" + quad2T + ")^" + fmt(n2) + " dx";
+            indefLatex = "\\frac{(" + quad2L + ")^{" + fmt(n2 + 1) + "}}{" + fmt(2 * a * (n2 + 1)) + "}";
+            indefTxt = "(" + quad2T + ")^" + fmt(n2 + 1) + " / " + fmt(2 * a * (n2 + 1));
+            steps.push("Misalkan u = " + quad2T + ", maka du = " + fmt(2 * a) + "x dx \u21D2 x dx = du / " + fmt(2 * a) + ".");
+            steps.push("Antiturunan lengkap: F(x) = " + indefTxt + " + C.");
+            if (!isDef && ((n2 < -EPS && r2 >= -EPS) || !isIntVal(n2))) {
+              steps.push(n2 < -EPS ? "Catatan domain: hasil berlaku pada interval yang tidak memuat titik di mana " + quad2T + " = 0." : "Catatan domain: hasil berlaku pada interval di mana " + quad2T + " \u2265 0.");
+            }
+            addBookStep("1. Tentukan pemisalan u dan turunannya:", "u = " + quad2L + " \\implies du = " + fmt(2 * a) + "x \\, dx \\implies x \\, dx = \\frac{du}{" + fmt(2 * a) + "}");
+            addBookStep("2. Substitusi x dx dan integralkan terhadap u:", "\\frac{1}{" + fmt(2 * a) + "} \\int u^{" + fmt(n2) + "} \\, du = \\frac{1}{" + fmt(2 * a) + "} \\cdot \\frac{u^{" + fmt(n2 + 1) + "}}{" + fmt(n2 + 1) + "} = \\frac{u^{" + fmt(n2 + 1) + "}}{" + fmt(2 * a * (n2 + 1)) + "}");
+            addBookStep("3. Kembalikan u = " + quad2T + " dan tambahkan + C:", "F(x) = " + indefLatex + " + C", !isDef && ((n2 < -EPS && r2 >= -EPS) || !isIntVal(n2)) ? (n2 < -EPS ? "Berlaku pada interval tanpa titik " + quad2T + " = 0." : "Berlaku pada interval " + quad2T + " \u2265 0.") : "");
+          } else {
+            var np = third;
+            if (a === 0) { showCalcError("Koefisien a tidak boleh 0 pada Parsial."); return; }
+            if (np === -1 || np === -2) { showCalcError("Input n = -1 atau n = -2 tidak didukung pada Parsial karena pembagian nol pada (n+1)(n+2)."); return; }
+            var linPL = polyLatex([[a, "x"], [b, ""]]);
+            var linPT = polyText([[a, "x"], [b, ""]]);
+            var x0_p = -b / a;
+            if (isDef) {
+              if (np < -EPS && I_min - EPS <= x0_p && x0_p <= I_max + EPS) {
+                showCalcError("Integral tentu tidak dapat dihitung: basis (" + linPT + ") bernilai 0 di x = " + fmt(x0_p) + " yang berada di dalam batas [" + fmt(I_min) + ", " + fmt(I_max) + "] (integral divergen)."); return;
+              }
+              if (!isIntVal(np) && ((a * I_min + b) < -EPS || (a * I_max + b) < -EPS)) {
+                showCalcError("Integral tentu tidak dapat dihitung: basis (" + linPT + ") bernilai negatif pada sebagian batas [" + fmt(I_min) + ", " + fmt(I_max) + "] untuk pangkat non-bulat."); return;
+              }
+            }
+            f = function (x) { return x * Math.pow(a * x + b, np); };
+            F = function (x) { return (x * Math.pow(a * x + b, np + 1)) / (a * (np + 1)) - Math.pow(a * x + b, np + 2) / (a * a * (np + 1) * (np + 2)); };
+            if (isDef && isIntVal(np)) {
+              var faP = toFrac(a), fbP = toFrac(b), fLowP = toFrac(low), fHighP = toFrac(high);
+              if (faP && fbP && fLowP && fHighP) {
+                var u1P = rAdd(rMul(faP, fLowP), fbP), u2P = rAdd(rMul(faP, fHighP), fbP);
+                var np1P = Math.round(np) + 1, np2P = Math.round(np) + 2;
+                var uvHighF = rDiv(rMul(fHighP, rPowInt(u2P, np1P)), rMul(faP, toFrac(np1P)));
+                var uvLowF = rDiv(rMul(fLowP, rPowInt(u1P, np1P)), rMul(faP, toFrac(np1P)));
+                var uvDiffF = rSub(uvHighF, uvLowF);
+                var intVHighF = rDiv(rPowInt(u2P, np2P), rMul(rPowInt(faP, 2), rMul(toFrac(np1P), toFrac(np2P))));
+                var intVLowF = rDiv(rPowInt(u1P, np2P), rMul(rPowInt(faP, 2), rMul(toFrac(np1P), toFrac(np2P))));
+                var intVDiffF = rSub(intVHighF, intVLowF);
+                defExactFrac = rSub(uvDiffF, intVDiffF);
+                extraExactInfo = { uvDiffF: uvDiffF, intVDiffF: intVDiffF };
+              }
+            }
+            soalLatex = boundsLatex + "x(" + linPL + ")^{" + fmt(np) + "} \\, dx";
+            soalTxt = boundsTxt + "x(" + linPT + ")^" + fmt(np) + " dx";
+            indefLatex = "\\frac{x(" + linPL + ")^{" + fmt(np + 1) + "}}{" + fmt(a * (np + 1)) + "} - \\frac{(" + linPL + ")^{" + fmt(np + 2) + "}}{" + fmt(a * a * (np + 1) * (np + 2)) + "}";
+            indefTxt = "x(" + linPT + ")^" + fmt(np + 1) + "/" + fmt(a * (np + 1)) + " - (" + linPT + ")^" + fmt(np + 2) + "/" + fmt(a * a * (np + 1) * (np + 2));
+            steps.push("Pilih u = x (du = dx) dan dv = (" + linPT + ")^" + fmt(np) + " dx.");
+            steps.push("Antiturunan lengkap: F(x) = " + indefTxt + " + C.");
+            if (!isDef && (np < -EPS || !isIntVal(np))) {
+              steps.push(np < -EPS ? "Catatan domain: hasil berlaku pada interval yang tidak memuat x = " + fmt(x0_p) + " (basis = 0)." : "Catatan domain: hasil berlaku pada interval di mana " + linPT + " \u2265 0.");
+            }
+            addBookStep("1. Pilih u dan dv lalu cari du dan v:", "u = x \\implies du = dx \\\\ dv = (" + linPL + ")^{" + fmt(np) + "} \\, dx \\implies v = \\frac{(" + linPL + ")^{" + fmt(np + 1) + "}}{" + fmt(a * (np + 1)) + "}");
+            addBookStep("2. Terapkan rumus integral parsial:", "\\int u \\, dv = u \\cdot v - \\int v \\, du");
+            addBookStep("3. Substitusi dan sederhanakan (+ C):", "F(x) = " + indefLatex + " + C", !isDef && (np < -EPS || !isIntVal(np)) ? (np < -EPS ? "Berlaku pada interval tanpa x = " + fmt(x0_p) + "." : "Berlaku pada interval " + linPT + " \u2265 0.") : "");
+          }
+        }
+
+        renderLatex(resSoal, soalLatex, "SOAL: " + soalTxt);
+        var finalLatex = indefLatex === "0" ? "F(x) = C" : "F(x) = " + indefLatex + " + C";
+        var finalTxt = indefTxt === "0" ? "F(x) = C" : "F(x) = " + indefTxt + " + C";
+        renderLatex(resIndef, finalLatex, finalTxt);
+
+        if (isDef) {
+          var valHigh = F(high), valLow = F(low), defVal = valHigh - valLow;
+          if (!isFinite(defVal)) { showCalcError("Hasil integral tidak terdefinisi pada batas yang diberikan."); return; }
+          resMode.textContent = "INTEGRAL TENTU";
+          resDef.textContent = "Hasil Tentu = " + fmtExact(defExactFrac, defVal);
+          resDef.classList.remove("hidden");
+
+          if (t === "substitusi1") {
+            var u1_1 = a * low + b, u2_1 = a * high + b;
+            steps.push("Perubahan batas u = " + lin1T + ": u\u2081 = " + fmt(u1_1) + ", u\u2082 = " + fmt(u2_1) + "; (1/" + fmt(a) + ")[u^" + fmt(n + 1) + "/" + fmt(n + 1) + "] dari " + fmt(u1_1) + " ke " + fmt(u2_1) + " = " + fmtExact(defExactFrac, defVal) + ".");
+            addBookStep("4. Perubahan batas (u = " + lin1T + "):", "u_1 = " + fmt(a) + "(" + fmt(low) + ") + (" + fmt(b) + ") = " + fmt(u1_1) + ", \\quad u_2 = " + fmt(a) + "(" + fmt(high) + ") + (" + fmt(b) + ") = " + fmt(u2_1) + " \\\\ \\frac{1}{" + fmt(a) + "} \\left[ \\frac{u^{" + fmt(n + 1) + "}}{" + fmt(n + 1) + "} \\right]_{" + fmt(u1_1) + "}^{" + fmt(u2_1) + "} = " + fmtExactLatex(defExactFrac, defVal));
+          } else if (t === "substitusi2") {
+            var u1_2 = a * low * low + b, u2_2 = a * high * high + b;
+            steps.push("Perubahan batas u = " + quad2T + ": u\u2081 = " + fmt(u1_2) + ", u\u2082 = " + fmt(u2_2) + "; (1/" + fmt(2 * a) + ")[u^" + fmt(n2 + 1) + "/" + fmt(n2 + 1) + "] dari " + fmt(u1_2) + " ke " + fmt(u2_2) + " = " + fmtExact(defExactFrac, defVal) + ".");
+            addBookStep("4. Perubahan batas (u = " + quad2T + "):", "u_1 = " + fmt(a) + "(" + fmt(low) + ")^2 + (" + fmt(b) + ") = " + fmt(u1_2) + ", \\quad u_2 = " + fmt(a) + "(" + fmt(high) + ")^2 + (" + fmt(b) + ") = " + fmt(u2_2) + " \\\\ \\frac{1}{" + fmt(2 * a) + "} \\left[ \\frac{u^{" + fmt(n2 + 1) + "}}{" + fmt(n2 + 1) + "} \\right]_{" + fmt(u1_2) + "}^{" + fmt(u2_2) + "} = " + fmtExactLatex(defExactFrac, defVal));
+          } else if (t === "parsial") {
+            var uvAt = function (xv) { return (xv * Math.pow(a * xv + b, np + 1)) / (a * (np + 1)); };
+            var intVAt = function (xv) { return Math.pow(a * xv + b, np + 2) / (a * a * (np + 1) * (np + 2)); };
+            var uvDiff = uvAt(high) - uvAt(low), intVDiff = intVAt(high) - intVAt(low);
+            var uvStr = extraExactInfo ? fmtExact(extraExactInfo.uvDiffF, uvDiff) : fmt(uvDiff);
+            var ivStr = extraExactInfo ? fmtExact(extraExactInfo.intVDiffF, intVDiff) : fmt(intVDiff);
+            var uvLtx = extraExactInfo ? fmtExactLatex(extraExactInfo.uvDiffF, uvDiff) : fmt(uvDiff);
+            var ivLtx = extraExactInfo ? fmtExactLatex(extraExactInfo.intVDiffF, intVDiff) : fmt(intVDiff);
+            steps.push("Batas tetap di x [" + fmt(low) + ", " + fmt(high) + "]: [u\u00B7v] = " + uvStr + ", [\u222Bv dx] = " + ivStr + ", hasil = " + uvStr + " - (" + ivStr + ") = " + fmtExact(defExactFrac, defVal) + ".");
+            addBookStep("4. Evaluasi batas tetap di x [" + fmt(low) + ", " + fmt(high) + "]:", "\\left[ u \\cdot v \\right]_{" + fmt(low) + "}^{" + fmt(high) + "} = " + uvLtx + ", \\quad \\left[ \\int v \\, dx \\right]_{" + fmt(low) + "}^{" + fmt(high) + "} = " + ivLtx + " \\\\ \\text{Hasil} = (" + uvLtx + ") - (" + ivLtx + ") = " + fmtExactLatex(defExactFrac, defVal));
+          } else {
+            steps.push("Evaluasi F(" + fmt(high) + ") - F(" + fmt(low) + ") = " + fmt(valHigh) + " - (" + fmt(valLow) + ") = " + fmtExact(defExactFrac, defVal) + (low > high ? " (batas terbalik)." : "."));
+            addBookStep("4. Evaluasi batas atas dan batas bawah [a, b]:", "\\int_{" + fmt(low) + "}^{" + fmt(high) + "} f(x) \\, dx = F(" + fmt(high) + ") - F(" + fmt(low) + ") = " + fmt(valHigh) + " - (" + fmt(valLow) + ") = " + fmtExactLatex(defExactFrac, defVal));
+          }
+        } else {
+          resMode.textContent = "INTEGRAL TAK TENTU";
+          resDef.classList.add("hidden");
+        }
+
+        resSteps.innerHTML = "";
+        steps.forEach(function (st) { var li = document.createElement("li"); li.textContent = st; resSteps.appendChild(li); });
+
+        if (resStepsDetail) {
+          resStepsDetail.innerHTML = "";
+          details.forEach(function (dt) {
+            var card = document.createElement("div");
+            card.className = "border-b border-outline pb-gutter-sm last:border-b-0 last:pb-0 flex flex-col gap-gutter-xs";
+            var titleEl = document.createElement("p");
+            titleEl.className = "font-label text-label-sm text-pure-white uppercase tracking-wider";
+            titleEl.textContent = dt.title;
+            var mathEl = document.createElement("div");
+            mathEl.className = "katex-step-math overflow-x-auto py-gutter-xs text-pure-white";
+            if (window.katex) {
+              katex.render("\\displaystyle " + dt.latex, mathEl, { displayMode: false, throwOnError: false });
+            } else {
+              mathEl.textContent = dt.latex;
+            }
+            card.appendChild(titleEl);
+            card.appendChild(mathEl);
+            if (dt.note) {
+              var noteEl = document.createElement("p");
+              noteEl.className = "font-body text-body-sm text-light-gray";
+              noteEl.textContent = dt.note;
+              card.appendChild(noteEl);
+            }
+            resStepsDetail.appendChild(card);
+          });
+        }
+
+        if (verifyPanel && resVerifyBody && resVerifyStatus) {
+          verifyPanel.classList.remove("hidden");
+          resVerifyBody.innerHTML = "";
+          var h = 1e-6, allDefinedPass = true;
+          [0, 1, 2].forEach(function (xv) {
+            var fx = f(xv);
+            var dfx = (F(xv + h) - F(xv - h)) / (2 * h);
+            var tr = document.createElement("tr");
+            if (!isFinite(fx) || !isFinite(dfx)) {
+              tr.innerHTML = "<td class=\"px-gutter-md py-gutter-sm\">x = " + xv + "</td><td class=\"px-gutter-md py-gutter-sm\">tidak terdefinisi</td><td class=\"px-gutter-md py-gutter-sm\">tidak terdefinisi</td><td class=\"px-gutter-md py-gutter-sm text-light-gray\">DILEWATI</td>";
+            } else {
+              var ok = Math.abs(dfx - fx) <= 1e-4 * Math.max(1, Math.abs(fx));
+              if (!ok) allDefinedPass = false;
+              tr.innerHTML = "<td class=\"px-gutter-md py-gutter-sm\">x = " + xv + "</td><td class=\"px-gutter-md py-gutter-sm\">" + fmt(fx) + "</td><td class=\"px-gutter-md py-gutter-sm\">" + fmt(dfx) + "</td><td class=\"px-gutter-md py-gutter-sm text-pure-white\">" + (ok ? "LULUS" : "GAGAL") + "</td>";
+            }
+            resVerifyBody.appendChild(tr);
+          });
+          resVerifyStatus.textContent = allDefinedPass ? "VERIFIKASI LULUS" : "VERIFIKASI GAGAL";
+        }
+      }
+
+      if (btnStepsDetail) {
+        btnStepsDetail.addEventListener("click", function () {
+          var isHidden = resStepsDetail.classList.contains("hidden");
+          if (isHidden) {
+            resStepsDetail.classList.remove("hidden");
+            btnStepsDetail.setAttribute("aria-expanded", "true");
+            btnStepsDetailLabel.textContent = "Tutup Detail";
+          } else {
+            resStepsDetail.classList.add("hidden");
+            btnStepsDetail.setAttribute("aria-expanded", "false");
+            btnStepsDetailLabel.textContent = "Detail Langkah";
+          }
+        });
+      }
+
+      if (btnAddTerm) {
+        btnAddTerm.addEventListener("click", function () {
+          terms.push({ coef: 1, pow: 1, custom: false });
+          renderTermsList();
+          solveCalc();
+        });
+      }
+      if (btnAddConst) {
+        btnAddConst.addEventListener("click", function () {
+          terms.push({ coef: 1, pow: 0, custom: false });
+          renderTermsList();
+          solveCalc();
+        });
+      }
+
+      selType.addEventListener("change", function () { updateCalcLabels(); solveCalc(); });
+      [inpA, inpB, inpThird, inpLow, inpHigh].forEach(function (el) {
+        el.addEventListener("input", solveCalc);
+      });
+      document.getElementById("btn-solve").addEventListener("click", solveCalc);
+      renderTermsList();
+
+      var btnThemeToggle = document.getElementById("btn-theme-toggle");
+      var elThemeLabel = document.getElementById("theme-label");
+      var elThemeIcon = document.getElementById("theme-icon");
+
+      function applyTheme(isLight) {
+        if (isLight) {
+          document.body.classList.add("theme-light");
+        } else {
+          document.body.classList.remove("theme-light");
+        }
+        if (btnThemeToggle) {
+          btnThemeToggle.setAttribute("aria-pressed", isLight ? "true" : "false");
+          elThemeLabel.textContent = isLight ? "TERANG" : "GELAP";
+          elThemeIcon.textContent = isLight ? "light_mode" : "contrast";
+        }
+      }
+
+      if (btnThemeToggle) {
+        btnThemeToggle.addEventListener("click", function () {
+          var nextLight = !document.body.classList.contains("theme-light");
+          applyTheme(nextLight);
+          try { localStorage.setItem("logikcore-theme", nextLight ? "light" : "dark"); } catch (e) {}
+        });
+      }
+
+      function initAll() {
+        try {
+          if (localStorage.getItem("logikcore-theme") === "light") applyTheme(true);
+        } catch (e) {}
+        renderFormula("dasar");
+        buildSession(false);
+        renderQuestion(0);
+        updateSummary();
+        updateCalcLabels();
+        solveCalc();
+      }
+
+      if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", initAll);
+      } else {
+        initAll();
+      }
+    })();
+  </script>
+
+
+</body></html>
